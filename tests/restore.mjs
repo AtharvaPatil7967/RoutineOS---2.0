@@ -71,7 +71,19 @@ export async function restoreCheck(pg, url) {
         "rows",
         rows.reduce((n, r) => n + r.n, 0),
       );
-      return { rows, constraints };
+      const catalog = {};
+      for (const [key, query] of Object.entries({
+        indexes: "SELECT indexrelid::regclass::text AS name, pg_get_indexdef(indexrelid) AS def, indisvalid, indisready FROM pg_index JOIN pg_class ON oid=indrelid WHERE relnamespace='public'::regnamespace ORDER BY 1",
+        triggers: "SELECT pg_get_triggerdef(oid) AS def,tgenabled FROM pg_trigger WHERE NOT tgisinternal AND tgrelid IN (SELECT oid FROM pg_class WHERE relnamespace='public'::regnamespace) ORDER BY 1",
+        policies: "SELECT * FROM pg_policies WHERE schemaname='public' ORDER BY tablename,policyname",
+        grants: "SELECT relname, relacl::text, relforcerowsecurity FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind='r' ORDER BY 1",
+      })) catalog[key] = (await client.query(query)).rows;
+      assert.ok(catalog.indexes.length >= tables.length && catalog.indexes.every(i => i.indisvalid && i.indisready));
+      assert.ok(tables.every(t => t.relrowsecurity));
+      console.log("Catalog", name, "indexes", catalog.indexes.length, "policies", catalog.policies.length,
+        "triggers", catalog.triggers.length, "constraints", constraints.length,
+        "app owned", tables.filter(t => t.owner === "routineos_app").length);
+      return { rows, constraints, catalog };
     } finally {
       await client.end();
     }

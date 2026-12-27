@@ -223,6 +223,17 @@ try {
       absent: true,
       original_grant: true,
     });
+    // Exercise transaction failure before retrying on the disposable database.
+    await legacy.query("BEGIN; SET LOCAL ROLE routineos_app");
+    try {
+      await legacy.query(readFileSync("prisma/upgrades/3.9-history-local.sql", "utf8"));
+      await assert.rejects(legacy.query('INSERT INTO "HistoryImport"(id) VALUES (NULL)'), { code: "23502" });
+    } finally {
+      await legacy.query("ROLLBACK");
+    }
+    assert.equal((await legacy.query(`SELECT to_regclass('public."HistoryImport"') AS receipt`)).rows[0].receipt, null);
+    assert.deepEqual(await capture(), snapshot);
+    console.log("PASS failed history migration rolls back DDL and preserves legacy records");
     await migrate("COMMIT");
     const target = (
       await legacy.query(
@@ -284,6 +295,26 @@ try {
       true,
     );
     console.log("PASS 3.0 rollback, legacy comparison and isolated migration");
+    const audit = readFileSync("prisma/upgrades/audit-access.sql", "utf8")
+      .replace(/^\\set ON_ERROR_STOP on\r?\n/, "");
+    const results = await legacy.query(audit);
+    assert.equal(results.at(-1).command, "ROLLBACK");
+    const inventory = results.find(result => result.fields?.some(f => f.name === "column_select"));
+    assert.equal(new Set(inventory.rows.map(row => row.relname)).size, 24);
+    for (const row of inventory.rows.filter(r => ["anon","authenticated","service_role"].includes(r.role))) {
+      assert.ok(row.rls && !row.column_select && !row.column_write_or_reference && !row.mutation_or_ddl);
+    }
+    console.log("PASS read-only catalog audit verified all 24 tables");
+    if (process.env.ROUTINEOS_SCHEMA_AUDIT === "1") {
+      // Read the synthetic catalog only. Never execute diff output.
+      assert.equal(new URL(env.DATABASE_URL).hostname, "127.0.0.1");
+      const drift = execFileSync(process.execPath, [
+        "node_modules/prisma/build/index.js", "migrate", "diff",
+        "--from-schema-datasource", "prisma/schema.prisma",
+        "--to-schema-datamodel", "prisma/schema.prisma", "--exit-code",
+      ], { env, encoding: "utf8" });
+      console.log("Local schema comparison", drift);
+    }
     assert.deepEqual(await capture(), snapshot);
     const tables = [
       ...legacyTables,
@@ -415,6 +446,7 @@ try {
     ),
   );
   console.log("Testing authenticated APIs");
+  await (await import("./authorization.mjs")).verifyEndpoints(base);
   const owner = {
     email: "owner@example.invalid",
     name: "Fixture",
