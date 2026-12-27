@@ -1,0 +1,397 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  conversations AIConversation[]
+  habits        Habit[]
+  sessions      FocusSession[]
+  routines      DailyRoutine[]
+  plans         DailyPlan[]
+  goals         Goal[]
+  settings      UserSettings?
+  templates     RoutineTemplate[]
+  intelligence  IntelligenceSnapshot?
+  scenarios     SimulationScenario[]
+  proposals     PlanProposal[]
+  experiments   PersonalExperiment[]
+  memoryControls MemoryControl[]
+  knowledgeNodes KnowledgeNode[]
+  lifeRecords LifeRecord[]
+  commitments CalendarCommitment[]
+  receipts SyncReceipt[]
+}
+
+model DailyRoutine {
+  id        String  @id @default(cuid())
+  userId    String
+  date      String // Format: YYYY-MM-DD
+  dayOfWeek String? // Monday, Tuesday, etc.
+  status    String  @default("COMPLETED") // COMPLETED, PARTIALLY_COMPLETED, MISSED, PLANNED
+
+  // Study
+  studyHours   Float?
+  studyMinutes Int?
+  studySubject String?
+  studyNotes   String?
+
+  // Sleep
+  bedtime             String? // "23:00"
+  wakeTime            String? // "07:00"
+  nightSleepHours     Float?
+  afternoonSleepHours Float?
+  totalSleepHours     Float?
+
+  // Exercise
+  runDistanceKm          Float?
+  runDurationMinutes     Int?
+  workoutDurationMinutes Int?
+  workoutType            String? // "Strength", "Cardio", "HIIT", etc.
+  steps                  Int?
+
+  // Hobby / Personal Time
+  hobbyCompleted       Boolean @default(false)
+  hobbyType            String?
+  hobbyDurationMinutes Int?
+  hobbyNotes           String?
+
+  // Extensible custom tracking (JSON string)
+  customFields String?
+
+  notes      String?
+  dailyScore Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model DailyPlan {
+  id                    String  @id @default(cuid())
+  userId                String
+  date                  String // Format: YYYY-MM-DD
+  plannedStudyHours     Float?
+  plannedRunKm          Float?
+  plannedWorkoutMinutes Int?
+  plannedSleepHours     Float?
+  original LifeRecord?
+  plannedHobby          Boolean @default(false)
+  notes                 String?
+  customFields          String? // Extensible JSON string
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model Goal {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String // STUDY_HOURS, RUN_KM, WORKOUT_MINUTES, SLEEP_HOURS, HOBBY_DAYS
+  period      String // DAILY, WEEKLY, MONTHLY
+  targetValue Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revisions GoalRevision[]
+
+  @@unique([userId, type, period])
+  @@index([userId])
+}
+
+model UserSettings {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  scoringWeights String? // JSON string
+  aiApiKey       String?
+  aiModel        String?
+  interventions  Json?
+  blockExternal Boolean @default(false)
+  theme          String   @default("dark")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AIConversation {
+  id        String      @id @default(cuid())
+  userId    String
+  title     String
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  AIMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model AIMessage {
+  id             String         @id @default(cuid())
+  conversationId String
+  copilot Json?
+  requestKey String? @unique
+  role           String
+  content        String
+  createdAt      DateTime       @default(now())
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+model Habit {
+  id        String       @id @default(cuid())
+  userId    String
+  name      String
+  weekdays  Int[]
+  minutes   Int?
+  paused    Boolean      @default(false)
+  startDate String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checks    HabitCheck[]
+
+  @@index([userId, paused])
+}
+
+model HabitCheck {
+  habitId String
+  date    String
+  state   String
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@id([habitId, date])
+}
+
+model FocusSession {
+  id          String    @id @default(cuid())
+  userId      String
+  date        String
+  subject     String
+  task        String
+  notes       String?
+  minutes     Int
+  mode        String
+  endsAt      DateTime?
+  remainingMs Int
+  state       String
+  logged      Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, date, mode, state])
+}
+
+model RoutineTemplate {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  plan      Json
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+}
+
+model GoalRevision {
+  goalId        String
+  effectiveDate String
+  targetValue   Float
+  goal          Goal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@id([goalId, effectiveDate])
+}
+
+model IntelligenceSnapshot {
+  userId          String   @id
+  source          String
+  featureVersion  String
+  asOf            DateTime
+  computationId   String   @unique
+  result          Json
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([featureVersion, asOf])
+}
+
+model SimulationScenario {
+  id        String   @id @default(cuid())
+  userId    String
+  source    String
+  createdAt DateTime @default(now())
+  asOf      DateTime
+  input     Json
+  report    Json?
+  stale     Boolean  @default(false)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model PlanProposal {
+  id        String    @id @default(cuid())
+  userId    String
+  source    String
+  createdAt DateTime  @default(now())
+  status    String    @default("pending")
+  payload   Json
+  decision  Json?
+  decidedAt DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model PersonalExperiment {
+  id         String   @id @default(cuid())
+  userId     String
+  source     String
+  createdAt  DateTime @default(now())
+  state      String   @default("draft")
+  version    Int      @default(1)
+  protocol   Json
+  history    Json     @default("[]")
+  sequence   Json     @default("[]")
+  entries    Json     @default("{}")
+  pauses     Json     @default("[]")
+  approvedAt DateTime?
+  report     Json?
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model MemoryControl {
+  userId String
+  source String
+  collection Boolean @default(false)
+  use Boolean @default(false)
+  version Int @default(1)
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  @@id([userId,source])
+}
+
+model KnowledgeNode {
+  id String @id @default(cuid())
+  userId String
+  source String
+  kind String
+  label String
+  origin String @default("author")
+  ref String?
+  uniqueKey String
+  state String @default("ACTIVE")
+  version Int @default(1)
+  data Json @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  learning LearningRecord[]
+  outgoing KnowledgeEdge[] @relation("fromNode")
+  incoming KnowledgeEdge[] @relation("toNode")
+  @@unique([userId,source,id])
+  @@unique([userId,source,uniqueKey])
+  @@index([userId,source,kind])
+  @@index([userId,origin,ref])
+}
+
+model KnowledgeEdge {
+  id String @id @default(cuid())
+  userId String
+  source String
+  fromId String
+  toId String
+  relation String
+  proof String
+  createdAt DateTime @default(now())
+  from KnowledgeNode @relation("fromNode",fields:[userId,source,fromId],references:[userId,source,id],onDelete:Cascade,onUpdate:NoAction)
+  to KnowledgeNode @relation("toNode",fields:[userId,source,toId],references:[userId,source,id],onDelete:Cascade,onUpdate:NoAction)
+  @@unique([userId,source,fromId,toId,relation])
+  @@index([userId,source,toId])
+}
+
+model LearningRecord {
+  id        String @id @default(cuid())
+  userId    String
+  source    String
+  nodeId    String
+  kind      String
+  date      String
+  origin    String @default("author")
+  ref       String?
+  state     String @default("current")
+  uniqueKey String
+  version   Int @default(1)
+  payload   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  objective KnowledgeNode @relation(fields:[userId,source,nodeId], references:[userId,source,id], onDelete:Cascade)
+
+  @@unique([userId,source,uniqueKey])
+  @@index([userId,source,kind,ref])
+  @@index([userId,source,nodeId])
+}
+
+model LifeRecord {
+  id String @id @default(cuid())
+  userId String
+  source String
+  kind String
+  date String
+  state String
+  version Int @default(1)
+  payload Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  planId String? @unique
+  plan DailyPlan? @relation(fields:[planId],references:[id],onDelete:Cascade)
+  @@index([userId,source,kind,date])
+}
+
+model CalendarCommitment {
+  userId String
+  uid String
+  date String
+  start Int
+  end Int
+  title String
+  description String?
+  allDay Boolean
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+
+  @@id([userId,uid])
+  @@index([userId,date])
+}
+
+model SyncReceipt {
+  userId String
+  mutation String
+  digest String
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+
+  @@id([userId,mutation])
+}

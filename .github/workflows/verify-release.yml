@@ -1,0 +1,66 @@
+name: Local release verification
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      CHECKPOINT_DISABLE: "1"
+      DATABASE_URL: postgresql://unused@127.0.0.1:1/routineos_build
+      DIRECT_URL: postgresql://unused@127.0.0.1:1/routineos_build
+      AI_EXTERNAL_ENABLED: "0"
+      ROUTINEOS_PHASE3: "1"
+      ROUTINEOS_TWIN: "1"
+      ROUTINEOS_FORECAST: "1"
+      ROUTINEOS_SIMULATION: "1"
+      ROUTINEOS_OPTIMIZATION: "1"
+      ROUTINEOS_LAB: "1"
+      ROUTINEOS_MEMORY: "1"
+      ROUTINEOS_LEARNING: "1"
+      ROUTINEOS_LIFE: "1"
+      ROUTINEOS_COPILOT: "1"
+      ROUTINEOS_INTEGRATIONS: "1"
+      ROUTINEOS_PHASE2_UI: "1"
+      ROUTINEOS_AURORA: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.19.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.14"
+      - name: Install locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python -m pip install -r intelligence-service/requirements.txt
+          python -m pip check
+          echo "ROUTINEOS_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Configuration, checks and production build
+        run: |
+          node scripts/check-release.mjs
+          npm run lint
+          npm run build
+          npm run typecheck
+          npm test
+          node node_modules/tsx/dist/cli.mjs scripts/evaluate-routing.ts
+          (cd intelligence-service && python -B -m unittest discover -s tests)
+      - name: Isolated production-mode journeys
+        run: npm run test:integration
+      - name: Inspect package inputs and Compose model
+        run: |
+          python scripts/package-release.py
+          docker compose config --quiet
+      - name: Build local images only when Docker is available
+        run: |
+          if docker info >/dev/null 2>&1; then
+            docker compose build
+          else
+            echo "::warning::Container build blocked. Engine unavailable."
+          fi

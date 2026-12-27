@@ -1,0 +1,19 @@
+{
+  "/dashboard": ["/command-center"],
+  "/planner": ["/my-day", "/my-day/plan"],
+  "/daily-log": ["/my-day/log"],
+  "/habits": ["/my-day/habits"],
+  "/focus": ["/my-day/focus"],
+  "/goals": ["/growth"],
+  "/journal": [],
+  "/calendar": ["/timeline"],
+  "/digital-twin": [],
+  "/simulation": [],
+  "/experiments": [],
+  "/memory": [],
+  "/analytics": ["/intelligence"],
+  "/assistant": ["/copilot"],
+  "/weekly-analysis": ["/reports", "/reports/weekly"],
+  "/monthly-review": ["/reports/monthly"],
+  "/settings": []
+}

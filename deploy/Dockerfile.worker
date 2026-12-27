@@ -1,0 +1,13 @@
+FROM python:3.11.14-slim-bookworm AS wheels
+COPY intelligence-service/requirements.txt /requirements.txt
+RUN python -m pip wheel --no-cache-dir --only-binary=:all: -r /requirements.txt -w /wheels
+FROM python:3.11.14-slim-bookworm
+WORKDIR /app
+COPY --from=wheels /requirements.txt .
+RUN --mount=type=bind,from=wheels,source=/wheels,target=/wheels python -m pip install --no-index --find-links=/wheels --no-cache-dir -r requirements.txt && python -m pip check
+COPY intelligence-service/app ./app
+COPY intelligence-service/main.py .
+ENV PYTHONDONTWRITEBYTECODE=1 ROUTINEOS_COMPUTE_PORT=41840
+USER 1000:1000
+HEALTHCHECK --interval=20s --timeout=6s CMD ["python","-c","import urllib.request as u;u.urlopen(u.Request('http://127.0.0.1:41840/internal/v1/readiness',headers={'Authorization':'Bearer '+open('/run/secrets/worker').read().strip()}),timeout=4)"]
+CMD ["sh","-ec","export ROUTINEOS_COMPUTE_TOKEN=$(cat /run/secrets/worker); exec python -B main.py"]

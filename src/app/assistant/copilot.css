@@ -1,0 +1,206 @@
+.os-coach
+  :is(
+    .cp-answer,
+    .cp-result,
+    .cp-approve,
+    .cp-settings fieldset,
+    .cp-grid,
+    .cp-grid > div
+  ) {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.os-coach .cp-result,
+.os-coach .cp-approve {
+  border-radius: 17px;
+  padding: clamp(12px, 2vw, 21px);
+  background: linear-gradient(
+    123deg,
+    color-mix(in srgb, var(--os-intel) 8%, var(--os-bg)),
+    var(--os-bg)
+  );
+  border: 1px solid var(--os-border);
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+.os-coach .cp-approve {
+  border-color: var(--os-primary);
+}
+.os-coach .cp-answer {
+  margin-top: 10px;
+}
+.os-coach .cp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.os-coach .cp-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 8px;
+}
+.os-coach .cp-grid:empty {
+  display: none;
+}
+.os-coach .cp-grid > div {
+  padding: 12px;
+  background: var(--os-surface);
+  border-radius: 12px;
+  gap: 5px;
+}
+.os-coach .cp-grid strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--os-primary);
+}
+.os-coach .cp-grid i {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--os-border);
+}
+.os-coach .cp-grid b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--os-intel),
+    var(--os-focus),
+    var(--os-primary)
+  );
+}
+.os-coach .cp-answer p {
+  margin: 0;
+}
+.os-coach
+  :is(
+    .cp-grid span,
+    .cp-answer small,
+    .cp-voice p,
+    .cp-settings p,
+    .cp-permit
+  ) {
+  font-size: 0.85rem;
+  color: var(--os-muted);
+  display: block;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.os-coach :is(.cp-answer, .cp-settings) a {
+  color: var(--os-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.os-coach summary {
+  color: var(--os-focus);
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.os-coach summary:after {
+  content: "+";
+  color: var(--os-muted);
+}
+.os-coach details[open] > summary:after {
+  content: "−";
+}
+.os-coach .cp-settings fieldset {
+  border: 0;
+  padding: 0;
+}
+.os-coach .cp-settings label,
+.os-coach .cp-voice label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.os-coach input[type="checkbox"] {
+  min-height: auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--os-primary);
+  vertical-align: middle;
+}
+.os-coach :is(details, .cp-head > *, .chat-message, .actions > *) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.os-coach .cp-voice .actions select {
+  width: 160px;
+}
+.os-coach .cp-settings select {
+  width: 95px;
+}
+.os-coach .cp-settings {
+  border-bottom: 1px solid var(--os-border);
+  padding-bottom: 6px;
+}
+.os-coach .cp-voice textarea {
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cp-result,
+  .cp-settings[open] fieldset {
+    animation: cp-reveal 190ms ease-out;
+  }
+  @keyframes cp-reveal {
+    from {
+      opacity: 0.15;
+      transform: translateY(4px);
+    }
+  }
+}
+@media (max-width: 500px) {
+  .os-coach .cp-result {
+    padding: 10px;
+  }
+  .os-coach .cp-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(95px, 100%), 1fr));
+  }
+  .os-coach .cp-grid > div {
+    padding: 8px;
+  }
+  .os-coach .cp-head {
+    display: grid;
+  }
+  .os-coach .cp-answer {
+    gap: 8px;
+  }
+}
+.os-coach .cp-head > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.os-coach .cp-head > a svg {
+  flex-shrink: 0;
+}
+.os-coach .cp-grid strong small {
+  display: inline;
+  font-weight: 500;
+}
+.os-coach .cp-grid > div {
+  align-content: start;
+}
+.os-coach .cp-grid strong {
+  line-height: 1.35;
+}
+.os-coach .cp-answer .cp-grid > div {
+  grid-template-rows: 1fr auto auto;
+}
+.os-coach .cp-voice summary:focus-visible,
+.os-coach .cp-answer summary:focus-visible,
+.os-coach .cp-settings summary:focus-visible {
+  outline: 2px solid var(--os-focus);
+  outline-offset: 2px;
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>RoutineOS is offline</title>
+  <style>
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 90vh;
+      margin: 1rem;
+      font:
+        1rem/1.55 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 30rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 8vw, 2.75rem);
+      line-height: 1.1;
+    }
+    a {
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: 0.55rem;
+      color: inherit;
+    }
+  </style>
+  <main>
+    <h1>You’re offline</h1>
+    <p>Reconnect to open your workspace. If Settings is already open in another tab with offline drafts enabled, use that tab.</p>
+    <a href="/dashboard">Try again</a>
+  </main>
+</html>

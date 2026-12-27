@@ -1,0 +1,29 @@
+FROM node:22.19.0-bookworm-slim AS base
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1 CHECKPOINT_DISABLE=1
+FROM base AS dependencies
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY prisma ./prisma
+COPY deploy/*.mjs ./deploy/
+RUN node node_modules/prisma/build/index.js generate
+FROM dependencies AS migrate
+USER node
+CMD ["node","deploy/bootstrap.mjs"]
+FROM dependencies AS build
+COPY next.config.ts postcss.config.mjs tsconfig.json ./
+COPY public ./public
+COPY src ./src
+RUN npm run build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+FROM base AS app
+ENV NODE_ENV=production
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=dependencies /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=build --chown=node:node /app/.next ./.next
+COPY --from=build /app/public ./public
+COPY package.json ./
+COPY deploy/config.mjs deploy/profile.mjs ./deploy/
+USER node
+HEALTHCHECK --interval=20s --timeout=6s --start-period=30s CMD ["node","-e","fetch('http://127.0.0.1:3000/api/health?probe=ready').then(r=>process.exit(r.ok?0:1))"]
+CMD ["node","--import","./deploy/profile.mjs","node_modules/next/dist/bin/next","start","-H","0.0.0.0","-p","3000"]

@@ -1,0 +1,2002 @@
+[
+  {
+    "pattern": "stable",
+    "h": 1,
+    "n": 285,
+    "baseline": {
+      "n": 285,
+      "mae": 0,
+      "rmse": 0,
+      "median": 0
+    },
+    "band": {
+      "lower": 120,
+      "upper": 120,
+      "coverage": 1,
+      "n": 143,
+      "width": 0
+    },
+    "evaluation": {
+      "status": "BASELINE_AVAILABLE"
+    }
+  },
+  {
+    "pattern": "stable",
+    "h": 2,
+    "n": 284,
+    "baseline": {
+      "n": 284,
+      "mae": 0,
+      "rmse": 0,
+      "median": 0
+    },
+    "band": {
+      "lower": 120,
+      "upper": 120,
+      "coverage": 1,
+      "n": 142,
+      "width": 0
+    },
+    "evaluation": {
+      "status": "BASELINE_AVAILABLE"
+    }
+  },
+  {
+    "pattern": "stable",
+    "h": 3,
+    "n": 283,
+    "baseline": {
+      "n": 283,
+      "mae": 0,
+      "rmse": 0,
+      "median": 0
+    },
+    "band": {
+      "lower": 120,
+      "upper": 120,
+      "coverage": 1,
+      "n": 141,
+      "width": 0
+    },
+    "evaluation": {
+      "status": "BASELINE_AVAILABLE"
+    }
+  },
+  {
+    "pattern": "stable",
+    "weekly": {
+      "n": 39,
+      "mae": 0,
+      "rmse": 0,
+      "median": 0
+    },
+    "band": null
+  },
+  {
+    "pattern": "seasonal",
+    "h": 1,
+    "n": 285,
+    "baseline": {
+      "n": 285,
+      "mae": 0.884,
+      "rmse": 6.542,
+      "median": 0
+    },
+    "band": {
+      "lower": 120,
+      "upper": 120,
+      "coverage": 1,
+      "n": 143,
+      "width": 0
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "weekday",
+      "validation": {
+        "mean": {
+          "n": 57,
+          "mae": 36.474,
+          "rmse": 40.571,
+          "median": 25.55
+        },
+        "median": {
+          "n": 57,
+          "mae": 25.263,
+          "rmse": 47.683,
+          "median": 0
+        },
+        "rolling": {
+          "n": 57,
+          "mae": 36.539,
+          "rmse": 40.443,
+          "median": 25.71
+        },
+        "weekday": {
+          "n": 57,
+          "mae": 0,
+          "rmse": 0,
+          "median": 0
+        },
+        "ridge": {
+          "n": 57,
+          "mae": 0.799,
+          "rmse": 1.015,
+          "median": 0.6
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-08-12",
+          "last": "2025-08-12",
+          "train": 114,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 36.666,
+          "median": 25.714,
+          "rolling": 36.733,
+          "weekday": 0,
+          "ridge": 0.893
+        },
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 142,
+          "first": "2025-09-10",
+          "end": "2025-10-08",
+          "n": 29,
+          "mean": 36.289,
+          "median": 24.828,
+          "rolling": 36.353,
+          "weekday": 0,
+          "ridge": 0.709
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 0.592,
+        "rmse": 0.752,
+        "median": 0.5
+      },
+      "reference": {
+        "n": 57,
+        "mae": 0,
+        "rmse": 0,
+        "median": 0
+      },
+      "calibration": {
+        "start": "2025-04-21",
+        "cutoff": "2025-10-08",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-10-09",
+        "end": "2025-12-04",
+        "n": 57
+      },
+      "test": {
+        "start": "2025-04-21",
+        "cutoff": "2025-12-04",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 1,
+      "width": 2.82,
+      "trainingCutoff": "2025-10-08",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "seasonal",
+    "h": 2,
+    "n": 284,
+    "baseline": {
+      "n": 284,
+      "mae": 0.825,
+      "rmse": 6.538,
+      "median": 0
+    },
+    "band": {
+      "lower": 120,
+      "upper": 120,
+      "coverage": 1,
+      "n": 142,
+      "width": 0
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "weekday",
+      "validation": {
+        "mean": {
+          "n": 55,
+          "mae": 36.947,
+          "rmse": 41.097,
+          "median": 25.54
+        },
+        "median": {
+          "n": 55,
+          "mae": 26.182,
+          "rmse": 48.542,
+          "median": 0
+        },
+        "rolling": {
+          "n": 55,
+          "mae": 36.933,
+          "rmse": 40.879,
+          "median": 25.71
+        },
+        "weekday": {
+          "n": 55,
+          "mae": 0,
+          "rmse": 0,
+          "median": 0
+        },
+        "ridge": {
+          "n": 55,
+          "mae": 0.878,
+          "rmse": 1.087,
+          "median": 0.64
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 112,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 36.745,
+          "median": 25.714,
+          "rolling": 36.733,
+          "weekday": 0,
+          "ridge": 0.976
+        },
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 141,
+          "first": "2025-09-11",
+          "end": "2025-10-07",
+          "n": 27,
+          "mean": 37.157,
+          "median": 26.667,
+          "rolling": 37.141,
+          "weekday": 0,
+          "ridge": 0.777
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 0.645,
+        "rmse": 0.793,
+        "median": 0.52
+      },
+      "reference": {
+        "n": 57,
+        "mae": 0,
+        "rmse": 0,
+        "median": 0
+      },
+      "calibration": {
+        "start": "2025-04-22",
+        "cutoff": "2025-10-07",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-10-09",
+        "end": "2025-12-03",
+        "n": 56
+      },
+      "test": {
+        "start": "2025-04-22",
+        "cutoff": "2025-12-03",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 1,
+      "width": 2.84,
+      "trainingCutoff": "2025-10-07",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "seasonal",
+    "h": 3,
+    "n": 283,
+    "baseline": {
+      "n": 283,
+      "mae": 0.746,
+      "rmse": 6.341,
+      "median": 0
+    },
+    "band": {
+      "lower": 120,
+      "upper": 120,
+      "coverage": 1,
+      "n": 141,
+      "width": 0
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "weekday",
+      "validation": {
+        "mean": {
+          "n": 52,
+          "mae": 37.507,
+          "rmse": 41.711,
+          "median": 25.545
+        },
+        "median": {
+          "n": 52,
+          "mae": 27.692,
+          "rmse": 49.923,
+          "median": 0
+        },
+        "rolling": {
+          "n": 52,
+          "mae": 37.581,
+          "rmse": 41.586,
+          "median": 25.71
+        },
+        "weekday": {
+          "n": 52,
+          "mae": 0,
+          "rmse": 0,
+          "median": 0
+        },
+        "ridge": {
+          "n": 52,
+          "mae": 0.769,
+          "rmse": 0.922,
+          "median": 0.6
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 111,
+          "first": "2025-08-14",
+          "end": "2025-09-08",
+          "n": 26,
+          "mean": 37.5,
+          "median": 27.692,
+          "rolling": 37.581,
+          "weekday": 0,
+          "ridge": 0.853
+        },
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-09-08",
+          "last": "2025-09-08",
+          "train": 139,
+          "first": "2025-09-11",
+          "end": "2025-10-06",
+          "n": 26,
+          "mean": 37.514,
+          "median": 27.692,
+          "rolling": 37.581,
+          "weekday": 0,
+          "ridge": 0.685
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 0.542,
+        "rmse": 0.654,
+        "median": 0.4
+      },
+      "reference": {
+        "n": 57,
+        "mae": 0,
+        "rmse": 0,
+        "median": 0
+      },
+      "calibration": {
+        "start": "2025-04-23",
+        "cutoff": "2025-10-06",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-10-09",
+        "end": "2025-12-02",
+        "n": 55
+      },
+      "test": {
+        "start": "2025-04-23",
+        "cutoff": "2025-12-02",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 1,
+      "width": 2.32,
+      "trainingCutoff": "2025-10-06",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "seasonal",
+    "weekly": {
+      "n": 39,
+      "mae": 0,
+      "rmse": 0,
+      "median": 0
+    },
+    "band": null
+  },
+  {
+    "pattern": "trend",
+    "h": 1,
+    "n": 285,
+    "baseline": {
+      "n": 285,
+      "mae": 26.659,
+      "rmse": 29.988,
+      "median": 26.5
+    },
+    "band": {
+      "lower": 95.5,
+      "upper": 144.5,
+      "coverage": 0,
+      "n": 143,
+      "width": 49
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "rolling",
+      "validation": {
+        "mean": {
+          "n": 57,
+          "mae": 26.17,
+          "rmse": 26.313,
+          "median": 26.17
+        },
+        "median": {
+          "n": 57,
+          "mae": 26.175,
+          "rmse": 26.319,
+          "median": 26
+        },
+        "rolling": {
+          "n": 57,
+          "mae": 4.833,
+          "rmse": 4.841,
+          "median": 4.82
+        },
+        "weekday": {
+          "n": 57,
+          "mae": 26.67,
+          "rmse": 26.815,
+          "median": 26.5
+        },
+        "ridge": {
+          "n": 57,
+          "mae": 0.483,
+          "rmse": 0.586,
+          "median": 0.4
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-08-12",
+          "last": "2025-08-12",
+          "train": 114,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 23.765,
+          "median": 23.768,
+          "rolling": 4.846,
+          "weekday": 24.263,
+          "ridge": 0.523
+        },
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 142,
+          "first": "2025-09-10",
+          "end": "2025-10-08",
+          "n": 29,
+          "mean": 28.492,
+          "median": 28.5,
+          "rolling": 4.821,
+          "weekday": 28.994,
+          "ridge": 0.444
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 0.783,
+        "rmse": 0.849,
+        "median": 0.68
+      },
+      "reference": {
+        "n": 57,
+        "mae": 4.833,
+        "rmse": 4.841,
+        "median": 4.82
+      },
+      "calibration": {
+        "start": "2025-04-21",
+        "cutoff": "2025-10-08",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-10-09",
+        "end": "2025-12-04",
+        "n": 57
+      },
+      "test": {
+        "start": "2025-04-21",
+        "cutoff": "2025-12-04",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.6667,
+      "width": 2.02,
+      "trainingCutoff": "2025-10-08",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "trend",
+    "h": 2,
+    "n": 284,
+    "baseline": {
+      "n": 284,
+      "mae": 26.746,
+      "rmse": 30.041,
+      "median": 26.66
+    },
+    "band": {
+      "lower": 95.5,
+      "upper": 144.5,
+      "coverage": 0,
+      "n": 142,
+      "width": 49
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "rolling",
+      "validation": {
+        "mean": {
+          "n": 55,
+          "mae": 26.258,
+          "rmse": 26.399,
+          "median": 26.17
+        },
+        "median": {
+          "n": 55,
+          "mae": 26.264,
+          "rmse": 26.405,
+          "median": 26
+        },
+        "rolling": {
+          "n": 55,
+          "mae": 5.173,
+          "rmse": 5.18,
+          "median": 5.18
+        },
+        "weekday": {
+          "n": 55,
+          "mae": 26.586,
+          "rmse": 26.729,
+          "median": 26.5
+        },
+        "ridge": {
+          "n": 55,
+          "mae": 0.495,
+          "rmse": 0.591,
+          "median": 0.59
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 112,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 23.932,
+          "median": 23.946,
+          "rolling": 5.179,
+          "weekday": 24.263,
+          "ridge": 0.516
+        },
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 141,
+          "first": "2025-09-11",
+          "end": "2025-10-07",
+          "n": 27,
+          "mean": 28.67,
+          "median": 28.667,
+          "rolling": 5.167,
+          "weekday": 28.995,
+          "ridge": 0.474
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 0.778,
+        "rmse": 0.843,
+        "median": 0.87
+      },
+      "reference": {
+        "n": 57,
+        "mae": 5.167,
+        "rmse": 5.174,
+        "median": 5.18
+      },
+      "calibration": {
+        "start": "2025-04-22",
+        "cutoff": "2025-10-07",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-10-09",
+        "end": "2025-12-03",
+        "n": 56
+      },
+      "test": {
+        "start": "2025-04-22",
+        "cutoff": "2025-12-03",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.5614,
+      "width": 1.82,
+      "trainingCutoff": "2025-10-07",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "trend",
+    "h": 3,
+    "n": 283,
+    "baseline": {
+      "n": 283,
+      "mae": 26.833,
+      "rmse": 30.094,
+      "median": 26.82
+    },
+    "band": {
+      "lower": 95.5,
+      "upper": 144.5,
+      "coverage": 0,
+      "n": 141,
+      "width": 49
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "rolling",
+      "validation": {
+        "mean": {
+          "n": 52,
+          "mae": 26.414,
+          "rmse": 26.548,
+          "median": 26.255
+        },
+        "median": {
+          "n": 52,
+          "mae": 26.404,
+          "rmse": 26.538,
+          "median": 26
+        },
+        "rolling": {
+          "n": 52,
+          "mae": 5.494,
+          "rmse": 5.5,
+          "median": 5.5
+        },
+        "weekday": {
+          "n": 52,
+          "mae": 26.559,
+          "rmse": 26.695,
+          "median": 26.5
+        },
+        "ridge": {
+          "n": 52,
+          "mae": 0.477,
+          "rmse": 0.52,
+          "median": 0.47
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 111,
+          "first": "2025-08-14",
+          "end": "2025-09-08",
+          "n": 26,
+          "mean": 24.074,
+          "median": 24.077,
+          "rolling": 5.488,
+          "weekday": 24.219,
+          "ridge": 0.486
+        },
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-09-08",
+          "last": "2025-09-08",
+          "train": 139,
+          "first": "2025-09-11",
+          "end": "2025-10-06",
+          "n": 26,
+          "mean": 28.753,
+          "median": 28.731,
+          "rolling": 5.5,
+          "weekday": 28.899,
+          "ridge": 0.469
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 0.78,
+        "rmse": 0.806,
+        "median": 0.78
+      },
+      "reference": {
+        "n": 57,
+        "mae": 5.5,
+        "rmse": 5.506,
+        "median": 5.5
+      },
+      "calibration": {
+        "start": "2025-04-23",
+        "cutoff": "2025-10-06",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-10-09",
+        "end": "2025-12-02",
+        "n": 55
+      },
+      "test": {
+        "start": "2025-04-23",
+        "cutoff": "2025-12-02",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.5614,
+      "width": 1.62,
+      "trainingCutoff": "2025-10-06",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "trend",
+    "weekly": {
+      "n": 39,
+      "mae": 5.806,
+      "rmse": 5.817,
+      "median": 5.75
+    },
+    "band": null
+  },
+  {
+    "pattern": "noisy",
+    "h": 1,
+    "n": 285,
+    "baseline": {
+      "n": 285,
+      "mae": 61.656,
+      "rmse": 71.536,
+      "median": 59
+    },
+    "band": {
+      "lower": 6.92,
+      "upper": 233.08,
+      "coverage": 0.9021,
+      "n": 143,
+      "width": 226.11
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "mean",
+      "validation": {
+        "mean": {
+          "n": 57,
+          "mae": 56.344,
+          "rmse": 66.41,
+          "median": 47.66
+        },
+        "median": {
+          "n": 57,
+          "mae": 56.439,
+          "rmse": 66.512,
+          "median": 48
+        },
+        "rolling": {
+          "n": 57,
+          "mae": 57.415,
+          "rmse": 68.32,
+          "median": 46.96
+        },
+        "weekday": {
+          "n": 57,
+          "mae": 58.097,
+          "rmse": 68.253,
+          "median": 53.1
+        },
+        "ridge": {
+          "n": 57,
+          "mae": 55.379,
+          "rmse": 65.136,
+          "median": 50.08
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-08-12",
+          "last": "2025-08-12",
+          "train": 114,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 64.632,
+          "median": 64.696,
+          "rolling": 65.336,
+          "weekday": 66.571,
+          "ridge": 62.528
+        },
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 142,
+          "first": "2025-09-10",
+          "end": "2025-10-08",
+          "n": 29,
+          "mean": 48.341,
+          "median": 48.466,
+          "rolling": 49.768,
+          "weekday": 49.914,
+          "ridge": 48.476
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 65.218,
+        "rmse": 76.678,
+        "median": 64.25
+      },
+      "reference": {
+        "n": 57,
+        "mae": 64.794,
+        "rmse": 74.121,
+        "median": 64.48
+      },
+      "calibration": {
+        "start": "2025-04-21",
+        "cutoff": "2025-10-08",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-10-09",
+        "end": "2025-12-04",
+        "n": 57
+      },
+      "test": {
+        "start": "2025-04-21",
+        "cutoff": "2025-12-04",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.8772,
+      "width": 232.96,
+      "trainingCutoff": "2025-10-08",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "noisy",
+    "h": 2,
+    "n": 284,
+    "baseline": {
+      "n": 284,
+      "mae": 61.64,
+      "rmse": 71.551,
+      "median": 58.88
+    },
+    "band": {
+      "lower": 6.92,
+      "upper": 233.08,
+      "coverage": 0.9014,
+      "n": 142,
+      "width": 226.11
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "mean",
+      "validation": {
+        "mean": {
+          "n": 55,
+          "mae": 56.101,
+          "rmse": 66.458,
+          "median": 47.02
+        },
+        "median": {
+          "n": 55,
+          "mae": 56.173,
+          "rmse": 66.422,
+          "median": 48
+        },
+        "rolling": {
+          "n": 55,
+          "mae": 57.553,
+          "rmse": 68.13,
+          "median": 47.21
+        },
+        "weekday": {
+          "n": 55,
+          "mae": 57.565,
+          "rmse": 68.069,
+          "median": 53.05
+        },
+        "ridge": {
+          "n": 55,
+          "mae": 54.971,
+          "rmse": 64.794,
+          "median": 48.69
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 112,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 64.619,
+          "median": 64.554,
+          "rolling": 65.265,
+          "weekday": 66.571,
+          "ridge": 63.429
+        },
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 141,
+          "first": "2025-09-11",
+          "end": "2025-10-07",
+          "n": 27,
+          "mean": 47.267,
+          "median": 47.481,
+          "rolling": 49.556,
+          "weekday": 48.225,
+          "ridge": 46.2
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 65.247,
+        "rmse": 76.722,
+        "median": 61.94
+      },
+      "reference": {
+        "n": 57,
+        "mae": 64.818,
+        "rmse": 74.136,
+        "median": 64.4
+      },
+      "calibration": {
+        "start": "2025-04-22",
+        "cutoff": "2025-10-07",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-10-09",
+        "end": "2025-12-03",
+        "n": 56
+      },
+      "test": {
+        "start": "2025-04-22",
+        "cutoff": "2025-12-03",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.8947,
+      "width": 230.27,
+      "trainingCutoff": "2025-10-07",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "noisy",
+    "h": 3,
+    "n": 283,
+    "baseline": {
+      "n": 283,
+      "mae": 61.568,
+      "rmse": 71.506,
+      "median": 59
+    },
+    "band": {
+      "lower": 6.92,
+      "upper": 233.08,
+      "coverage": 0.9078,
+      "n": 141,
+      "width": 226.11
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "mean",
+      "validation": {
+        "mean": {
+          "n": 52,
+          "mae": 56.267,
+          "rmse": 66.352,
+          "median": 47.22
+        },
+        "median": {
+          "n": 52,
+          "mae": 56.308,
+          "rmse": 66.324,
+          "median": 46
+        },
+        "rolling": {
+          "n": 52,
+          "mae": 56.871,
+          "rmse": 66.915,
+          "median": 46.41
+        },
+        "weekday": {
+          "n": 52,
+          "mae": 58.35,
+          "rmse": 68.343,
+          "median": 53.075
+        },
+        "ridge": {
+          "n": 52,
+          "mae": 54.933,
+          "rmse": 64.601,
+          "median": 48.22
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 111,
+          "first": "2025-08-14",
+          "end": "2025-09-08",
+          "n": 26,
+          "mean": 64.093,
+          "median": 63.904,
+          "rolling": 64.108,
+          "weekday": 66.791,
+          "ridge": 62.462
+        },
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-09-08",
+          "last": "2025-09-08",
+          "train": 139,
+          "first": "2025-09-11",
+          "end": "2025-10-06",
+          "n": 26,
+          "mean": 48.44,
+          "median": 48.712,
+          "rolling": 49.634,
+          "weekday": 49.91,
+          "ridge": 47.405
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 65.75,
+        "rmse": 77.445,
+        "median": 65.75
+      },
+      "reference": {
+        "n": 57,
+        "mae": 64.797,
+        "rmse": 74.139,
+        "median": 64.27
+      },
+      "calibration": {
+        "start": "2025-04-23",
+        "cutoff": "2025-10-06",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-10-09",
+        "end": "2025-12-02",
+        "n": 55
+      },
+      "test": {
+        "start": "2025-04-23",
+        "cutoff": "2025-12-02",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.8947,
+      "width": 230.13,
+      "trainingCutoff": "2025-10-06",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "noisy",
+    "weekly": {
+      "n": 39,
+      "mae": 67.752,
+      "rmse": 80.698,
+      "median": 71.75
+    },
+    "band": null
+  },
+  {
+    "pattern": "missing",
+    "h": 1,
+    "n": 211,
+    "baseline": {
+      "n": 211,
+      "mae": 11.608,
+      "rmse": 14.567,
+      "median": 11
+    },
+    "band": {
+      "lower": 98.89,
+      "upper": 141.11,
+      "coverage": 0.9528,
+      "n": 106,
+      "width": 42.22
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "weekday",
+      "validation": {
+        "mean": {
+          "n": 42,
+          "mae": 31.208,
+          "rmse": 36.759,
+          "median": 28.915
+        },
+        "median": {
+          "n": 42,
+          "mae": 29.036,
+          "rmse": 40.974,
+          "median": 13.5
+        },
+        "rolling": {
+          "n": 42,
+          "mae": 31.616,
+          "rmse": 36.641,
+          "median": 30.17
+        },
+        "weekday": {
+          "n": 42,
+          "mae": 11.377,
+          "rmse": 13.107,
+          "median": 11.87
+        },
+        "ridge": {
+          "n": 42,
+          "mae": 11.103,
+          "rmse": 13.069,
+          "median": 10.28
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-25",
+          "cutoff": "2025-08-14",
+          "last": "2025-08-14",
+          "train": 84,
+          "first": "2025-08-15",
+          "end": "2025-09-11",
+          "n": 21,
+          "mean": 30.191,
+          "median": 29.476,
+          "rolling": 31.072,
+          "weekday": 12.607,
+          "ridge": 13.313
+        },
+        {
+          "start": "2025-04-25",
+          "cutoff": "2025-09-11",
+          "last": "2025-09-11",
+          "train": 105,
+          "first": "2025-09-12",
+          "end": "2025-10-09",
+          "n": 21,
+          "mean": 32.225,
+          "median": 28.595,
+          "rolling": 32.159,
+          "weekday": 10.146,
+          "ridge": 8.892
+        }
+      ],
+      "candidate": {
+        "n": 43,
+        "mae": 11.042,
+        "rmse": 13.08,
+        "median": 10.24
+      },
+      "reference": {
+        "n": 43,
+        "mae": 10.629,
+        "rmse": 12.398,
+        "median": 11.27
+      },
+      "calibration": {
+        "start": "2025-04-25",
+        "cutoff": "2025-10-09",
+        "last": "2025-10-09",
+        "train": 126,
+        "first": "2025-10-10",
+        "end": "2025-12-04",
+        "n": 42
+      },
+      "test": {
+        "start": "2025-04-25",
+        "cutoff": "2025-12-04",
+        "last": "2025-10-09",
+        "train": 126,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 43
+      },
+      "coverage": 0.907,
+      "width": 42.36,
+      "trainingCutoff": "2025-10-09",
+      "density": 0.75
+    }
+  },
+  {
+    "pattern": "missing",
+    "h": 2,
+    "n": 210,
+    "baseline": {
+      "n": 210,
+      "mae": 11.618,
+      "rmse": 14.562,
+      "median": 11.125
+    },
+    "band": {
+      "lower": 98.89,
+      "upper": 141.11,
+      "coverage": 0.9524,
+      "n": 105,
+      "width": 42.22
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "weekday",
+      "validation": {
+        "mean": {
+          "n": 42,
+          "mae": 31.114,
+          "rmse": 36.775,
+          "median": 28.965
+        },
+        "median": {
+          "n": 42,
+          "mae": 29.119,
+          "rmse": 41.047,
+          "median": 14
+        },
+        "rolling": {
+          "n": 42,
+          "mae": 31.39,
+          "rmse": 36.523,
+          "median": 29.98
+        },
+        "weekday": {
+          "n": 42,
+          "mae": 11.538,
+          "rmse": 13.28,
+          "median": 12.295
+        },
+        "ridge": {
+          "n": 42,
+          "mae": 10.979,
+          "rmse": 12.831,
+          "median": 9.88
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-27",
+          "cutoff": "2025-08-15",
+          "last": "2025-08-15",
+          "train": 84,
+          "first": "2025-08-17",
+          "end": "2025-09-12",
+          "n": 21,
+          "mean": 31.155,
+          "median": 29.667,
+          "rolling": 31.891,
+          "weekday": 12.463,
+          "ridge": 12.73
+        },
+        {
+          "start": "2025-04-27",
+          "cutoff": "2025-09-12",
+          "last": "2025-09-12",
+          "train": 105,
+          "first": "2025-09-14",
+          "end": "2025-10-10",
+          "n": 21,
+          "mean": 31.073,
+          "median": 28.571,
+          "rolling": 30.89,
+          "weekday": 10.612,
+          "ridge": 9.228
+        }
+      ],
+      "candidate": {
+        "n": 42,
+        "mae": 10.956,
+        "rmse": 12.99,
+        "median": 10.05
+      },
+      "reference": {
+        "n": 42,
+        "mae": 10.409,
+        "rmse": 12.164,
+        "median": 10.67
+      },
+      "calibration": {
+        "start": "2025-04-27",
+        "cutoff": "2025-10-10",
+        "last": "2025-10-10",
+        "train": 126,
+        "first": "2025-10-12",
+        "end": "2025-12-05",
+        "n": 42
+      },
+      "test": {
+        "start": "2025-04-27",
+        "cutoff": "2025-12-05",
+        "last": "2025-10-10",
+        "train": 126,
+        "first": "2025-12-07",
+        "end": "2026-01-30",
+        "n": 42
+      },
+      "coverage": 0.9524,
+      "width": 46.28,
+      "trainingCutoff": "2025-10-10",
+      "density": 0.754
+    }
+  },
+  {
+    "pattern": "missing",
+    "h": 3,
+    "n": 210,
+    "baseline": {
+      "n": 210,
+      "mae": 11.599,
+      "rmse": 14.492,
+      "median": 11.125
+    },
+    "band": {
+      "lower": 98.89,
+      "upper": 141.11,
+      "coverage": 0.9519,
+      "n": 104,
+      "width": 42.22
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "weekday",
+      "validation": {
+        "mean": {
+          "n": 40,
+          "mae": 31.696,
+          "rmse": 37.3,
+          "median": 29.025
+        },
+        "median": {
+          "n": 40,
+          "mae": 29.913,
+          "rmse": 41.923,
+          "median": 15.5
+        },
+        "rolling": {
+          "n": 40,
+          "mae": 32.124,
+          "rmse": 37.073,
+          "median": 30.64
+        },
+        "weekday": {
+          "n": 40,
+          "mae": 11.482,
+          "rmse": 13.266,
+          "median": 12.295
+        },
+        "ridge": {
+          "n": 40,
+          "mae": 11.264,
+          "rmse": 13.259,
+          "median": 10.445
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-27",
+          "cutoff": "2025-08-14",
+          "last": "2025-08-14",
+          "train": 83,
+          "first": "2025-08-17",
+          "end": "2025-09-11",
+          "n": 20,
+          "mean": 31.117,
+          "median": 30.5,
+          "rolling": 32.204,
+          "weekday": 12.699,
+          "ridge": 13.461
+        },
+        {
+          "start": "2025-04-27",
+          "cutoff": "2025-09-11",
+          "last": "2025-09-11",
+          "train": 104,
+          "first": "2025-09-14",
+          "end": "2025-10-09",
+          "n": 20,
+          "mean": 32.274,
+          "median": 29.325,
+          "rolling": 32.045,
+          "weekday": 10.266,
+          "ridge": 9.068
+        }
+      ],
+      "candidate": {
+        "n": 42,
+        "mae": 10.561,
+        "rmse": 12.564,
+        "median": 10.415
+      },
+      "reference": {
+        "n": 42,
+        "mae": 10.409,
+        "rmse": 12.164,
+        "median": 10.67
+      },
+      "calibration": {
+        "start": "2025-04-27",
+        "cutoff": "2025-10-09",
+        "last": "2025-10-09",
+        "train": 125,
+        "first": "2025-10-12",
+        "end": "2025-12-04",
+        "n": 41
+      },
+      "test": {
+        "start": "2025-04-27",
+        "cutoff": "2025-12-04",
+        "last": "2025-10-09",
+        "train": 125,
+        "first": "2025-12-07",
+        "end": "2026-01-30",
+        "n": 42
+      },
+      "coverage": 0.9048,
+      "width": 40.96,
+      "trainingCutoff": "2025-10-09",
+      "density": 0.753
+    }
+  },
+  {
+    "pattern": "missing",
+    "weekly": null,
+    "band": null
+  },
+  {
+    "pattern": "shift",
+    "h": 1,
+    "n": 285,
+    "baseline": {
+      "n": 285,
+      "mae": 18.917,
+      "rmse": 40.531,
+      "median": 3.18
+    },
+    "band": {
+      "lower": 115.14,
+      "upper": 124.86,
+      "coverage": 0.6084,
+      "n": 143,
+      "width": 9.72
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "mean",
+      "validation": {
+        "mean": {
+          "n": 57,
+          "mae": 2.418,
+          "rmse": 2.872,
+          "median": 2.3
+        },
+        "median": {
+          "n": 57,
+          "mae": 2.439,
+          "rmse": 2.941,
+          "median": 2
+        },
+        "rolling": {
+          "n": 57,
+          "mae": 2.55,
+          "rmse": 2.97,
+          "median": 2.46
+        },
+        "weekday": {
+          "n": 57,
+          "mae": 2.437,
+          "rmse": 2.92,
+          "median": 2
+        },
+        "ridge": {
+          "n": 57,
+          "mae": 2.443,
+          "rmse": 2.877,
+          "median": 2.28
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-08-12",
+          "last": "2025-08-12",
+          "train": 114,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 2.436,
+          "median": 2.464,
+          "rolling": 2.693,
+          "weekday": 2.378,
+          "ridge": 2.402
+        },
+        {
+          "start": "2025-04-21",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 142,
+          "first": "2025-09-10",
+          "end": "2025-10-08",
+          "n": 29,
+          "mean": 2.4,
+          "median": 2.414,
+          "rolling": 2.411,
+          "weekday": 2.494,
+          "ridge": 2.483
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 51.987,
+        "rmse": 60.664,
+        "median": 40.53
+      },
+      "reference": {
+        "n": 57,
+        "mae": 83.388,
+        "rmse": 89.436,
+        "median": 94.68
+      },
+      "calibration": {
+        "start": "2025-04-21",
+        "cutoff": "2025-10-08",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-10-09",
+        "end": "2025-12-04",
+        "n": 57
+      },
+      "test": {
+        "start": "2025-04-21",
+        "cutoff": "2025-12-04",
+        "last": "2025-10-08",
+        "train": 171,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.1053,
+      "width": 10.56,
+      "trainingCutoff": "2025-10-08",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "shift",
+    "h": 2,
+    "n": 284,
+    "baseline": {
+      "n": 284,
+      "mae": 18.968,
+      "rmse": 40.602,
+      "median": 3.16
+    },
+    "band": {
+      "lower": 115.14,
+      "upper": 124.86,
+      "coverage": 0.6056,
+      "n": 142,
+      "width": 9.72
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "mean",
+      "validation": {
+        "mean": {
+          "n": 55,
+          "mae": 2.388,
+          "rmse": 2.843,
+          "median": 2.32
+        },
+        "median": {
+          "n": 55,
+          "mae": 2.4,
+          "rmse": 2.905,
+          "median": 2
+        },
+        "rolling": {
+          "n": 55,
+          "mae": 2.531,
+          "rmse": 2.963,
+          "median": 2.43
+        },
+        "weekday": {
+          "n": 55,
+          "mae": 2.399,
+          "rmse": 2.883,
+          "median": 1.95
+        },
+        "ridge": {
+          "n": 55,
+          "mae": 2.509,
+          "rmse": 2.908,
+          "median": 2.4
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 112,
+          "first": "2025-08-13",
+          "end": "2025-09-09",
+          "n": 28,
+          "mean": 2.43,
+          "median": 2.464,
+          "rolling": 2.665,
+          "weekday": 2.378,
+          "ridge": 2.497
+        },
+        {
+          "start": "2025-04-22",
+          "cutoff": "2025-09-09",
+          "last": "2025-09-09",
+          "train": 141,
+          "first": "2025-09-11",
+          "end": "2025-10-07",
+          "n": 27,
+          "mean": 2.345,
+          "median": 2.333,
+          "rolling": 2.392,
+          "weekday": 2.421,
+          "ridge": 2.521
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 49.438,
+        "rmse": 55.946,
+        "median": 42.73
+      },
+      "reference": {
+        "n": 57,
+        "mae": 83.685,
+        "rmse": 89.758,
+        "median": 95.02
+      },
+      "calibration": {
+        "start": "2025-04-22",
+        "cutoff": "2025-10-07",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-10-09",
+        "end": "2025-12-03",
+        "n": 56
+      },
+      "test": {
+        "start": "2025-04-22",
+        "cutoff": "2025-12-03",
+        "last": "2025-10-07",
+        "train": 169,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.0526,
+      "width": 10.38,
+      "trainingCutoff": "2025-10-07",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "shift",
+    "h": 3,
+    "n": 283,
+    "baseline": {
+      "n": 283,
+      "mae": 19.031,
+      "rmse": 40.673,
+      "median": 3.18
+    },
+    "band": {
+      "lower": 115.14,
+      "upper": 124.86,
+      "coverage": 0.6028,
+      "n": 141,
+      "width": 9.72
+    },
+    "evaluation": {
+      "status": "VALIDATION_FAILED",
+      "baseline": "mean",
+      "validation": {
+        "mean": {
+          "n": 52,
+          "mae": 2.417,
+          "rmse": 2.87,
+          "median": 2.5
+        },
+        "median": {
+          "n": 52,
+          "mae": 2.423,
+          "rmse": 2.929,
+          "median": 2.5
+        },
+        "rolling": {
+          "n": 52,
+          "mae": 2.569,
+          "rmse": 2.981,
+          "median": 2.61
+        },
+        "weekday": {
+          "n": 52,
+          "mae": 2.425,
+          "rmse": 2.91,
+          "median": 2.135
+        },
+        "ridge": {
+          "n": 52,
+          "mae": 2.568,
+          "rmse": 2.918,
+          "median": 2.71
+        }
+      },
+      "folds": [
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-08-11",
+          "last": "2025-08-11",
+          "train": 111,
+          "first": "2025-08-14",
+          "end": "2025-09-08",
+          "n": 26,
+          "mean": 2.42,
+          "median": 2.462,
+          "rolling": 2.637,
+          "weekday": 2.362,
+          "ridge": 2.497
+        },
+        {
+          "start": "2025-04-23",
+          "cutoff": "2025-09-08",
+          "last": "2025-09-08",
+          "train": 139,
+          "first": "2025-09-11",
+          "end": "2025-10-06",
+          "n": 26,
+          "mean": 2.413,
+          "median": 2.385,
+          "rolling": 2.502,
+          "weekday": 2.489,
+          "ridge": 2.64
+        }
+      ],
+      "candidate": {
+        "n": 57,
+        "mae": 52.169,
+        "rmse": 58.169,
+        "median": 48
+      },
+      "reference": {
+        "n": 57,
+        "mae": 83.979,
+        "rmse": 90.074,
+        "median": 95.36
+      },
+      "calibration": {
+        "start": "2025-04-23",
+        "cutoff": "2025-10-06",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-10-09",
+        "end": "2025-12-02",
+        "n": 55
+      },
+      "test": {
+        "start": "2025-04-23",
+        "cutoff": "2025-12-02",
+        "last": "2025-10-06",
+        "train": 167,
+        "first": "2025-12-05",
+        "end": "2026-01-30",
+        "n": 57
+      },
+      "coverage": 0.0877,
+      "width": 10.32,
+      "trainingCutoff": "2025-10-06",
+      "density": 1
+    }
+  },
+  {
+    "pattern": "shift",
+    "weekly": {
+      "n": 39,
+      "mae": 8.761,
+      "rmse": 22.433,
+      "median": 2.5
+    },
+    "band": null
+  },
+  {
+    "suffix": 1,
+    "weekly": {
+      "n": 139,
+      "mae": 63.613,
+      "rmse": 75.804,
+      "median": 60.25
+    },
+    "band": {
+      "lower": 519,
+      "upper": 741,
+      "coverage": 0.8286,
+      "n": 70,
+      "width": 222
+    }
+  },
+  {
+    "suffix": 2,
+    "weekly": {
+      "n": 139,
+      "mae": 80.282,
+      "rmse": 101.205,
+      "median": 67.75
+    },
+    "band": {
+      "lower": 492.5,
+      "upper": 767.5,
+      "coverage": 0.8143,
+      "n": 70,
+      "width": 275
+    }
+  },
+  {
+    "suffix": 3,
+    "weekly": {
+      "n": 139,
+      "mae": 106.712,
+      "rmse": 135.711,
+      "median": 83
+    },
+    "band": {
+      "lower": 398.25,
+      "upper": 861.75,
+      "coverage": 0.9143,
+      "n": 70,
+      "width": 463.5
+    }
+  },
+  {
+    "suffix": 4,
+    "weekly": {
+      "n": 139,
+      "mae": 125.845,
+      "rmse": 157.994,
+      "median": 106.5
+    },
+    "band": {
+      "lower": 343.75,
+      "upper": 916.25,
+      "coverage": 0.9286,
+      "n": 70,
+      "width": 572.5
+    }
+  },
+  {
+    "suffix": 5,
+    "weekly": {
+      "n": 139,
+      "mae": 148.215,
+      "rmse": 178.668,
+      "median": 140.75
+    },
+    "band": {
+      "lower": 362.5,
+      "upper": 897.5,
+      "coverage": 0.8571,
+      "n": 70,
+      "width": 535
+    }
+  },
+  {
+    "suffix": 6,
+    "weekly": {
+      "n": 139,
+      "mae": 160.348,
+      "rmse": 195.748,
+      "median": 136.25
+    },
+    "band": {
+      "lower": 324.75,
+      "upper": 935.25,
+      "coverage": 0.8429,
+      "n": 70,
+      "width": 610.5
+    }
+  },
+  {
+    "suffix": 7,
+    "weekly": {
+      "n": 138,
+      "mae": 176.178,
+      "rmse": 217.538,
+      "median": 140.5
+    },
+    "band": {
+      "lower": 255.75,
+      "upper": 1004.25,
+      "coverage": 0.8986,
+      "n": 69,
+      "width": 748.5
+    }
+  }
+]

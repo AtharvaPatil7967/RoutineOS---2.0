@@ -1,0 +1,261 @@
+.ls {
+  --ls-teal: color-mix(in srgb, #06ccab 65%, var(--os-ink));
+  --ls-gold: color-mix(in srgb, #f49b25 65%, var(--os-ink));
+  color: var(--os-ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ls * {
+  min-width: 0;
+}
+.ls-head,
+.ls-card {
+  border: 1px solid var(--os-border);
+  border-radius: 20px;
+  padding: clamp(14px, 2vw, 26px);
+  background: var(--os-surface);
+}
+.ls-head {
+  background:
+    radial-gradient(ellipse at 65% 130%, #976efc3d, transparent 60%),
+    linear-gradient(120deg, #ffb42919, transparent 53%), var(--os-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ls-head small {
+  color: var(--ls-gold);
+  letter-spacing: 0.14em;
+  font-weight: 750;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.ls-head svg {
+  width: clamp(100px, 20%, 210px);
+  filter: drop-shadow(0 12px 18px #7c65fa38);
+}
+.ls h2,
+.ls h3,
+.ls h4 {
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+.ls h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin-top: 6px;
+}
+.ls h3 {
+  font-size: 19px;
+}
+.ls h4 {
+  font-size: 16px;
+}
+.ls p,
+.ls small,
+.ls-line > span {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--os-muted);
+}
+.ls .teal {
+  color: var(--ls-teal);
+}
+.ls .warm {
+  color: var(--ls-gold);
+}
+.ls .cyan {
+  color: color-mix(in srgb, #1cb9f8 54%, var(--os-ink));
+}
+.ls .ls-line,
+.ls .ls-radio {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ls .ls-nav {
+  padding: 16px 0;
+}
+.ls-card,
+.ls-stack,
+.ls-grid,
+.ls-pair,
+.ls-item,
+.ls form,
+.ls fieldset:not(.ls-body) {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ls-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.ls-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ls-card > .ls-line {
+  justify-content: space-between;
+}
+.ls-item,
+.ls fieldset:not(.ls-body) {
+  border: 1px solid var(--os-border);
+  background: var(--os-subtle);
+  border-radius: 15px;
+  padding: 14px;
+  gap: 9px;
+}
+.ls-stat {
+  background:
+    radial-gradient(ellipse at 0% 60%, #07d3b51a, transparent 70%),
+    var(--os-surface);
+}
+.ls .ls-line > select {
+  width: auto;
+  max-width: 100%;
+}
+.ls label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.ls input:not([type="radio"]),
+.ls select,
+.ls textarea,
+.ls button:not(:where(.km-map button)) {
+  color: var(--os-ink);
+  max-width: 100%;
+  border: 1px solid var(--os-border);
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--os-subtle);
+  font: inherit;
+  min-height: 40px;
+}
+.ls option {
+  background: var(--os-surface);
+  color: var(--os-ink);
+}
+.ls button:not(:where(.km-map button)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+.ls button.primary {
+  background: #ffc165;
+  color: #241600;
+  border-color: transparent;
+  text-align: center;
+}
+.ls button[aria-pressed="true"],
+.ls button:hover:not(:disabled):not(.primary):not(:where(.km-map button)) {
+  background: color-mix(in srgb, var(--os-intel) 13%, var(--os-subtle));
+  border-color: var(--os-intel);
+}
+.ls button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ls a,
+.ls summary,
+.ls legend {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--os-intel);
+}
+.ls details > * + * {
+  margin-top: 8px;
+}
+.ls :focus-visible {
+  outline: 3px solid var(--os-intel);
+  outline-offset: 2px;
+}
+.ls-status:not(:empty) {
+  padding: 12px;
+  background: var(--os-surface);
+  margin-bottom: 10px;
+  border-left: 3px solid var(--ls-gold);
+  position: sticky;
+  top: 80px;
+  z-index: 2;
+}
+.ls .km-map {
+  height: 520px;
+}
+
+@media (max-width: 1050px) {
+  .ls-grid,
+  .ls-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 660px) {
+  .ls-head {
+    display: grid;
+    grid-template-columns: 1fr 25%;
+    gap: 10px;
+  }
+  .ls-head svg {
+    width: 100%;
+  }
+  .ls-head button {
+    grid-column: 1/-1;
+  }
+  .ls .ls-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ls .ls-nav button {
+    padding: 8px 4px;
+  }
+  .ls .ls-card {
+    padding: 13px;
+  }
+  .ls .ls-item {
+    padding: 10px;
+  }
+  .ls .km-map {
+    height: 340px;
+  }
+  .ls input,
+  .ls select,
+  .ls textarea {
+    width: 100%;
+  }
+  .ls input[type="radio"] {
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ls button:active:not(:where(.km-map button)) {
+    transform: scale(0.98);
+  }
+  .ls .ls-body,
+  .ls details[open] p {
+    animation: ls-in 0.2s ease-out;
+  }
+  @keyframes ls-in {
+    from {
+      opacity: 0.35;
+      transform: translateY(3px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls * {
+    transition: none !important;
+  }
+}

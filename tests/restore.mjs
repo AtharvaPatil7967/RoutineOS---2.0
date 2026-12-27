@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import { PrismaClient } from "@prisma/client";
+
+// While both Next processes are stopped, clone only the disposable cluster.
+// No production URL, supplied database name, dump file or DROP statement.
+export async function restoreCheck(pg, url) {
+  const d = new URL(url);
+  assert.equal(d.hostname, "127.0.0.1");
+  assert.equal(d.pathname, "/routineos_test");
+  const control = pg.getPgClient("postgres", "127.0.0.1");
+  await control.connect();
+  try {
+    assert.equal(
+      String(
+        (await control.query("select inet_server_port() as port")).rows[0].port,
+      ),
+      d.port,
+    );
+    const start = performance.now();
+    await control.query(
+      "CREATE DATABASE routineos_backup TEMPLATE routineos_test",
+    );
+    const middle = performance.now();
+    await control.query(
+      "CREATE DATABASE routineos_restore TEMPLATE routineos_backup",
+    );
+    console.log(
+      "Local clone and restore ms",
+      Math.round(middle - start),
+      Math.round(performance.now() - middle),
+    );
+  } finally {
+    await control.end();
+  }
+  async function snapshot(name) {
+    const client = pg.getPgClient(name, "127.0.0.1");
+    await client.connect();
+    try {
+      const tables = (
+        await client.query(
+          "select relname,relrowsecurity,pg_get_userbyid(relowner) as owner from pg_class where relnamespace='public'::regnamespace and relkind='r' order by 1",
+        )
+      ).rows;
+      assert.equal(tables.length, 23);
+      const stats = (
+        await client.query(
+          "select current_setting('server_version') version,pg_database_size(current_database()) bytes",
+        )
+      ).rows[0];
+      const rows = [];
+      for (const t of tables) {
+        assert.match(t.relname, /^[A-Za-z]+$/);
+        const q = await client.query(
+          "SELECT count(*)::int n,encode(sha256(convert_to(string_agg(to_jsonb(x)::text,chr(10) order by to_jsonb(x)::text),'UTF8')),'hex') digest FROM public.\"" +
+            t.relname +
+            '" x',
+        );
+        rows.push({ ...t, ...q.rows[0] });
+      }
+      const constraints = (
+        await client.query(
+          "select conrelid::regclass::text tbl,pg_get_constraintdef(oid) def,convalidated from pg_constraint where connamespace='public'::regnamespace order by 1,2",
+        )
+      ).rows;
+      assert.ok(
+        constraints.length > 23 && constraints.every((c) => c.convalidated),
+      );
+      console.log(
+        name,
+        stats,
+        "rows",
+        rows.reduce((n, r) => n + r.n, 0),
+      );
+      return { rows, constraints };
+    } finally {
+      await client.end();
+    }
+  }
+  const source = await snapshot("routineos_test");
+  assert.deepEqual(await snapshot("routineos_restore"), source);
+  d.pathname = "/routineos_restore";
+  const app = new PrismaClient({ datasourceUrl: d.toString() });
+  try {
+    const a = await app.user.findUniqueOrThrow({
+      where: { email: "owner@example.invalid" },
+      include: {
+        routines: true,
+        commitments: true,
+        receipts: true,
+        settings: true,
+        plans: true,
+      },
+    });
+    assert.ok(a.routines.length && a.routines.every((r) => r.userId === a.id));
+    assert.ok(a.plans.every((p) => p.userId === a.id));
+  } finally {
+    await app.$disconnect();
+  }
+  console.log(
+    "PASS separate backup and restoration, ownership, rows, SQL constraints and Prisma compatibility",
+  );
+}

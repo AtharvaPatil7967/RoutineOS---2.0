@@ -1,0 +1,392 @@
+.km {
+  --c: color-mix(in srgb, #1dc9e3 56%, var(--os-ink));
+  --v: var(--os-intel);
+  --glass: color-mix(in srgb, var(--v) 7%, var(--os-surface));
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.km p,
+.km small {
+  font-size: 13px;
+  color: var(--os-muted);
+  line-height: 1.55;
+}
+.km small {
+  font-size: 12px;
+}
+.km-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 0%, #6958e04d, transparent 55%),
+    radial-gradient(ellipse at 96% 96%, #00c5f42a, transparent 44%),
+    var(--os-surface);
+  border: 1px solid var(--os-border);
+  padding: clamp(18px, 3vw, 38px);
+  border-radius: 22px;
+}
+.km-hero h1 {
+  font-size: clamp(26px, 3.3vw, 44px);
+  letter-spacing: -0.048em;
+  font-weight: 700;
+  line-height: 1.09;
+  max-width: 66%;
+  margin: 9px 0;
+}
+.km-hero p {
+  max-width: 64%;
+  font-size: 14px;
+}
+.km-hero .km-row {
+  margin-top: 16px;
+  color: var(--os-muted);
+  font-size: 12px;
+}
+.km-art {
+  position: absolute;
+  right: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36%;
+  z-index: -1;
+  filter: drop-shadow(0 0 12px #9576ff75);
+}
+.km-stack,
+.km .os-panel,
+.km fieldset,
+.km-layout,
+.km-pair {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.km fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.km .os-panel,
+.km-card {
+  padding: clamp(15px, 1.55vw, 24px);
+}
+.km-layout,
+.km fieldset.km-explorer {
+  grid-template-columns: minmax(0, 1.65fr) minmax(304px, 1fr);
+  align-items: start;
+}
+.km-explorer > .km-alert {
+  grid-column: 1/-1;
+}
+.km-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.km-row,
+.km button,
+.km .km-check,
+.km summary,
+.km .os-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+.km-between {
+  justify-content: space-between;
+}
+.km button,
+.km select,
+.km input,
+.km-alert,
+.km-empty {
+  background: var(--os-subtle);
+  border-radius: 11px;
+  border: 1px solid var(--os-border);
+  min-height: 39px;
+  color: var(--os-ink);
+  padding: 9px 12px;
+  font-size: 13px;
+  min-width: 0;
+  max-width: 100%;
+}
+.km h3 {
+  font-size: 18px;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.km button {
+  justify-content: center;
+  font-weight: 570;
+  cursor: pointer;
+}
+.km button:hover,
+.km button[aria-pressed="true"],
+.km button:focus-visible {
+  border-color: var(--v);
+  background: var(--glass);
+  color: var(--v);
+}
+.km button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.km button.km-go {
+  color: white;
+  background: linear-gradient(105deg, #5e45c6, #7537bb);
+  border-color: #9479f8;
+}
+.km button.km-plain {
+  background: none;
+  border: none;
+  color: var(--os-muted);
+}
+.km button:focus-visible,
+.km summary:focus-visible {
+  outline: 2px solid var(--v);
+  outline-offset: 2px;
+}
+.km label {
+  display: grid;
+  gap: 6px;
+  font-weight: 550;
+  font-size: 13px;
+  min-width: 0;
+}
+.km input,
+.km select {
+  width: 100%;
+  background-color: var(--os-surface);
+  font-weight: 400;
+}
+.km .km-check input {
+  width: 17px;
+  min-height: 17px;
+  accent-color: var(--v);
+}
+.km-chip {
+  color: var(--v);
+  border: 1px solid color-mix(in srgb, var(--v) 35%, transparent);
+  border-radius: 16px;
+  background: var(--glass);
+  padding: 4px 10px;
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 600;
+}
+.km-card {
+  background: linear-gradient(118deg, var(--glass), var(--os-surface) 60%);
+  border: 1px solid var(--os-border);
+  border-radius: 17px;
+}
+.km-card[data-status="ACTIVE"] .km-chip {
+  color: var(--c);
+  border-color: var(--c);
+}
+.km-card[data-status="CONFLICTED"],
+.km-alert {
+  border-color: color-mix(in srgb, #f579c7 70%, var(--os-border));
+}
+.km-alert {
+  background: var(--os-surface);
+}
+.km [role="alert"],
+.km-explorer > .km-alert {
+  position: sticky;
+  top: 76px;
+  z-index: 3;
+}
+.km summary,
+.km a {
+  color: var(--v);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.km summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.km details[open] > summary:after {
+  content: "−";
+}
+.km details > :not(summary) {
+  margin-top: 12px;
+}
+.km dl > div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--os-border);
+  padding: 6px 0;
+  font-size: 13px;
+}
+.km dt {
+  color: var(--os-muted);
+}
+.km dd {
+  text-align: right;
+}
+.km-search input,
+.km-search select {
+  flex: 1 1 108px;
+}
+.km-map,
+.km-empty {
+  height: 460px;
+  border-radius: 16px;
+  border: 1px solid var(--os-border);
+  background:
+    radial-gradient(
+        color-mix(in srgb, var(--v) 27%, transparent) 0.8px,
+        transparent 1px
+      )
+      0 0/18px 18px,
+    radial-gradient(ellipse at 50% 50%, #8359ff19, transparent),
+    var(--os-subtle);
+  overflow: auto;
+  cursor: grab;
+  overscroll-behavior: contain;
+}
+.km-empty {
+  height: auto;
+  padding: 46px 22px;
+  cursor: auto;
+}
+.km-map button {
+  position: absolute;
+  width: 136px;
+  max-width: none;
+  display: grid;
+  gap: 3px;
+  background: var(--os-surface);
+  border-color: color-mix(in srgb, var(--c) 52%, var(--os-border));
+  box-shadow: 0 4px 20px #0001;
+  padding: 9px;
+}
+.km-map button[aria-pressed="true"] {
+  box-shadow: 0 0 26px #905aff50;
+}
+.km-map button small {
+  font-size: 11px;
+  color: var(--c);
+}
+.km-map b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 113px;
+}
+.km-link {
+  border-top: 1px solid var(--os-border);
+  padding-block: 10px;
+}
+@media (max-width: 970px) {
+  .km-layout,
+  .km fieldset.km-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .km-layout aside {
+    grid-row: 1;
+  }
+  .km-map {
+    height: 390px;
+  }
+}
+@media (max-width: 520px) {
+  .km-hero h1 {
+    max-width: 80%;
+  }
+  .km-art {
+    width: 43%;
+    right: -12%;
+    top: 61%;
+  }
+  .km .os-kicker {
+    font-size: 10px;
+  }
+  .km input,
+  .km select {
+    font-size: 16px;
+  }
+  .km-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .km button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .km-map {
+    height: 330px;
+  }
+}
+.km .km-chain {
+  height: 412px;
+  container-type: inline-size;
+}
+.km .km-chain button {
+  width: min(192px, 94cqw);
+  padding: 8px;
+}
+.km .km-chain b {
+  max-width: min(172px, 85cqw);
+}
+.km-relation {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v);
+  transform-origin: left;
+}
+@media (max-width: 520px) {
+  .km .km-search {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .km .km-search > input {
+    grid-column: 1/-1;
+  }
+  .km .km-search > select {
+    grid-column: 1/-1;
+  }
+  .km nav button {
+    flex: 1 1 auto;
+  }
+  .km .km-hero .km-art {
+    width: 34%;
+    right: -2%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .km-card,
+  .km details[open] > .km-stack,
+  .km-map button,
+  .km-link,
+  .km .os-panel,
+  .km-chip {
+    animation: km-in 0.26s ease-out;
+  }
+  .km button {
+    transition:
+      background 0.18s,
+      border-color 0.18s;
+  }
+  .km-map button {
+    transition:
+      left 0.35s,
+      top 0.35s;
+  }
+  .km-art g {
+    animation: km-in 0.6s ease-out;
+  }
+  @keyframes km-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}

@@ -1,0 +1,328 @@
+.life {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  color: var(--os-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.life * {
+  min-width: 0;
+}
+.li-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.li-line a {
+  font-weight: 600;
+  color: var(--os-intel);
+}
+.life h2,
+.life h3,
+.life h4 {
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.life h2 {
+  font-size: clamp(23px, 3vw, 36px);
+  margin: 6px 0;
+}
+.life h3 {
+  font-size: 20px;
+}
+.life h4 {
+  font-size: 16px;
+}
+.life p,
+.life small {
+  color: var(--os-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.life small {
+  font-size: 12px;
+  letter-spacing: 0.025em;
+}
+.li-card,
+.li-hero {
+  background: var(--os-surface);
+  border: 1px solid var(--os-border);
+  border-radius: 19px;
+  padding: clamp(14px, 2vw, 25px);
+}
+.li-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 100% 100%, #9172f436, transparent 70%),
+    linear-gradient(110deg, #12cebf17, transparent 65%), var(--os-surface);
+}
+.li-hero svg {
+  width: 25%;
+  max-height: 130px;
+}
+.li-hero .li-line {
+  margin-top: 16px;
+}
+.li-hero small {
+  color: var(--os-primary);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+.li-stack,
+.li-card,
+.li-grid,
+.li-pair,
+.li-metrics,
+.li-entry,
+.life form,
+.life fieldset {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  align-content: start;
+}
+.li-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.li-grid {
+  grid-template-columns: minmax(320px, 0.78fr) minmax(0, 1.4fr);
+}
+.li-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.li-metrics strong {
+  font-size: 24px;
+}
+.li-metrics progress {
+  accent-color: var(--os-primary);
+  width: 100%;
+  height: 9px;
+}
+.li-entry {
+  background: var(--os-subtle);
+  border: 1px solid var(--os-border);
+  padding: 14px;
+  gap: 5px;
+  border-radius: 14px;
+}
+.life label {
+  display: grid;
+  gap: 5px;
+  font-weight: 560;
+  font-size: 13px;
+}
+.life .li-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.life input:not([type="checkbox"]),
+.life textarea,
+.life select,
+.life button {
+  background: var(--os-subtle);
+  border: 1px solid var(--os-border);
+  border-radius: 11px;
+  color: var(--os-ink);
+  padding: 10px 12px;
+  font: inherit;
+  min-height: 42px;
+  max-width: 100%;
+}
+.life textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.life option {
+  background: var(--os-surface);
+  color: var(--os-ink);
+}
+.life button {
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.18s ease;
+}
+.life button[aria-pressed="true"],
+.life button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--os-intel) 12%, var(--os-subtle));
+  border-color: var(--os-intel);
+}
+.life button.li-primary,
+.life button.li-primary:hover:not(:disabled) {
+  background: var(--os-primary);
+  color: var(--os-on-primary);
+}
+.life button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.life a,
+.life summary {
+  font-weight: 600;
+  color: var(--os-intel);
+  cursor: pointer;
+}
+.life details[open] > * + * {
+  margin-top: 10px;
+}
+.life :focus-visible {
+  outline: 3px solid var(--os-focus);
+  outline-offset: 3px;
+}
+.li-message:empty {
+  display: none;
+}
+.li-message:not(:empty) {
+  background: var(--os-surface);
+  padding: 12px;
+  border-inline-start: 3px solid var(--os-primary);
+  border-radius: 8px;
+}
+.li-message button {
+  margin-left: 12px;
+}
+.li-list {
+  display: grid;
+  gap: 8px;
+  overflow: auto;
+  max-height: 460px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 5px;
+}
+.li-list button {
+  text-align: left;
+}
+.li-list small {
+  display: block;
+}
+.li-stream {
+  margin: 10px 0 0 8px;
+  border-left: 1px solid var(--os-border);
+}
+.li-event {
+  position: relative;
+  margin-left: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--os-border);
+  --tone: var(--os-info);
+}
+.li-event:is(
+  [data-kind="Milestone"],
+  [data-kind="Achievement"],
+  [data-kind="Goal"]
+) {
+  --tone: var(--os-warning);
+}
+.li-event:is(
+  [data-kind="Decision"],
+  [data-kind="Simulation"],
+  [data-kind="Experiment"],
+  [data-kind="Plan"]
+) {
+  --tone: var(--os-intel);
+}
+.li-event:is(
+  [data-kind="Learning"],
+  [data-kind="Assessment"],
+  [data-kind="Habit"]
+) {
+  --tone: var(--os-success);
+}
+.li-event::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: -24px;
+  width: 11px;
+  height: 11px;
+  background: var(--tone);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 12%, transparent);
+  border-radius: 50%;
+}
+.li-event small {
+  color: var(--tone);
+}
+.li-event strong {
+  color: var(--os-ink);
+  display: block;
+  margin-top: 4px;
+}
+.li-bar {
+  display: grid;
+  grid-template-columns: 15px 1fr auto;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.li-bar div {
+  background: var(--os-border);
+  height: 9px;
+  border-radius: 10px;
+}
+.li-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--os-info);
+}
+.li-bar + .li-bar i {
+  background: var(--os-primary);
+}
+@media (max-width: 1040px) {
+  .li-grid,
+  .li-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .li-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .li-hero svg {
+    display: none;
+  }
+  .li-card {
+    padding: 14px;
+  }
+  .life input:not([type="checkbox"]),
+  .life textarea,
+  .life select {
+    width: 100%;
+  }
+  .life .li-line input[type="date"] {
+    width: 145px;
+  }
+  .li-line {
+    gap: 7px;
+  }
+  .life button {
+    padding: 9px 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .life details[open] > :not(summary),
+  .life .li-hero,
+  .life .li-card,
+  .life .li-message:not(:empty) {
+    animation: life-in 0.2s ease-out;
+  }
+  @keyframes life-in {
+    from {
+      transform: translateY(4px);
+      opacity: 0.35;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .life * {
+    transition: none !important;
+  }
+}

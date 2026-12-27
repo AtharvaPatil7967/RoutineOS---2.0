@@ -1,0 +1,398 @@
+[
+  {
+    "n": 6,
+    "load": "open",
+    "validation": 0.023,
+    "greedy": 0.0592,
+    "exact": 8.2268,
+    "recovery": 8.7788,
+    "comparison": 0.0631,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [],
+      "weight": 16,
+      "covered": 6,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 18.3
+    },
+    "O1": {
+      "violations": [],
+      "weight": 16,
+      "covered": 6,
+      "deferred": 0,
+      "changes": 4,
+      "utilization": 18.3
+    },
+    "O2": {
+      "violations": [],
+      "weight": 16,
+      "covered": 6,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 18.3
+    },
+    "O3": {
+      "violations": [],
+      "weight": 16,
+      "covered": 6,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 18.3
+    },
+    "peakKiB": 20
+  },
+  {
+    "n": 6,
+    "load": "constrained",
+    "validation": 0.0246,
+    "greedy": 0.0803,
+    "exact": 2.5293,
+    "recovery": 2.2413,
+    "comparison": 0.0583,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 16,
+      "covered": 6,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 95
+    },
+    "O1": {
+      "violations": [],
+      "weight": 10,
+      "covered": 4,
+      "deferred": 105,
+      "changes": 4,
+      "utilization": 60
+    },
+    "O2": {
+      "violations": [],
+      "weight": 11,
+      "covered": 5,
+      "deferred": 75,
+      "changes": 1,
+      "utilization": 70
+    },
+    "O3": {
+      "violations": [],
+      "weight": 11,
+      "covered": 5,
+      "deferred": 75,
+      "changes": 1,
+      "utilization": 70
+    },
+    "peakKiB": 16.7
+  },
+  {
+    "n": 6,
+    "load": "impossible",
+    "validation": 0.0264,
+    "greedy": 0.0324,
+    "exact": 0.0314,
+    "recovery": 0.0154,
+    "comparison": 0.0004,
+    "status": "INFEASIBLE",
+    "O0": {
+      "violations": [
+        "Day 1 · required work exceeds capacity by deadline",
+        "Day 2 · required work exceeds capacity by deadline",
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 16,
+      "covered": 6,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 165
+    },
+    "peakKiB": 1.6
+  },
+  {
+    "n": 10,
+    "load": "open",
+    "validation": 0.028,
+    "greedy": 0.1033,
+    "exact": null,
+    "recovery": 0.6704,
+    "comparison": 0.0629,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [],
+      "weight": 30,
+      "covered": 10,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 31.7
+    },
+    "O1": {
+      "violations": [],
+      "weight": 30,
+      "covered": 10,
+      "deferred": 0,
+      "changes": 6,
+      "utilization": 31.7
+    },
+    "O3": {
+      "violations": [],
+      "weight": 30,
+      "covered": 10,
+      "deferred": 0,
+      "changes": 1,
+      "utilization": 31.7
+    },
+    "peakKiB": 17.3
+  },
+  {
+    "n": 10,
+    "load": "constrained",
+    "validation": 0.0279,
+    "greedy": 0.0952,
+    "exact": null,
+    "recovery": 0.6026,
+    "comparison": 0.0534,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 30,
+      "covered": 10,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 165
+    },
+    "O1": {
+      "violations": [],
+      "weight": 17,
+      "covered": 6,
+      "deferred": 210,
+      "changes": 6,
+      "utilization": 95
+    },
+    "O3": {
+      "violations": [],
+      "weight": 16,
+      "covered": 6,
+      "deferred": 255,
+      "changes": 5,
+      "utilization": 80
+    },
+    "peakKiB": 12
+  },
+  {
+    "n": 10,
+    "load": "impossible",
+    "validation": 0.0291,
+    "greedy": 0.0661,
+    "exact": null,
+    "recovery": 0.0164,
+    "comparison": 0.0003,
+    "status": "INFEASIBLE",
+    "O0": {
+      "violations": [
+        "Day 1 · required work exceeds capacity by deadline",
+        "Day 2 · required work exceeds capacity by deadline",
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 30,
+      "covered": 10,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 235
+    },
+    "peakKiB": 1.6
+  },
+  {
+    "n": 25,
+    "load": "open",
+    "validation": 0.0745,
+    "greedy": 0.4401,
+    "exact": null,
+    "recovery": 2.5543,
+    "comparison": 0.1474,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [],
+      "weight": 75,
+      "covered": 25,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 34.7
+    },
+    "O1": {
+      "violations": [],
+      "weight": 69,
+      "covered": 22,
+      "deferred": 165,
+      "changes": 22,
+      "utilization": 30.2
+    },
+    "O3": {
+      "violations": [],
+      "weight": 75,
+      "covered": 25,
+      "deferred": 0,
+      "changes": 7,
+      "utilization": 34.7
+    },
+    "peakKiB": 42.9
+  },
+  {
+    "n": 25,
+    "load": "constrained",
+    "validation": 0.1316,
+    "greedy": 0.6269,
+    "exact": null,
+    "recovery": 2.1511,
+    "comparison": 0.1159,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 75,
+      "covered": 25,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 165.4
+    },
+    "O1": {
+      "violations": [],
+      "weight": 49,
+      "covered": 13,
+      "deferred": 630,
+      "changes": 19,
+      "utilization": 84.6
+    },
+    "O3": {
+      "violations": [],
+      "weight": 44,
+      "covered": 13,
+      "deferred": 720,
+      "changes": 18,
+      "utilization": 73.1
+    },
+    "peakKiB": 19.7
+  },
+  {
+    "n": 25,
+    "load": "impossible",
+    "validation": 0.1291,
+    "greedy": 0.3491,
+    "exact": null,
+    "recovery": 0.0497,
+    "comparison": 0.0003,
+    "status": "INFEASIBLE",
+    "O0": {
+      "violations": [
+        "Day 1 · required work exceeds capacity by deadline",
+        "Day 2 · required work exceeds capacity by deadline",
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 75,
+      "covered": 25,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 192.3
+    },
+    "peakKiB": 2.2
+  },
+  {
+    "n": 50,
+    "load": "open",
+    "validation": 0.0952,
+    "greedy": 1.4123,
+    "exact": null,
+    "recovery": 7.0519,
+    "comparison": 0.2282,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [],
+      "weight": 150,
+      "covered": 50,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 69.8
+    },
+    "O1": {
+      "violations": [],
+      "weight": 127,
+      "covered": 39,
+      "deferred": 630,
+      "changes": 41,
+      "utilization": 52.8
+    },
+    "O3": {
+      "violations": [],
+      "weight": 149,
+      "covered": 49,
+      "deferred": 75,
+      "changes": 8,
+      "utilization": 67.7
+    },
+    "peakKiB": 66.1
+  },
+  {
+    "n": 50,
+    "load": "constrained",
+    "validation": 0.0979,
+    "greedy": 2.0326,
+    "exact": null,
+    "recovery": 6.7048,
+    "comparison": 0.1443,
+    "status": "FEASIBLE",
+    "O0": {
+      "violations": [
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 150,
+      "covered": 50,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 332.7
+    },
+    "O1": {
+      "violations": [],
+      "weight": 64,
+      "covered": 14,
+      "deferred": 1860,
+      "changes": 42,
+      "utilization": 94.2
+    },
+    "O3": {
+      "violations": [],
+      "weight": 67,
+      "covered": 19,
+      "deferred": 1890,
+      "changes": 38,
+      "utilization": 90.4
+    },
+    "peakKiB": 23.8
+  },
+  {
+    "n": 50,
+    "load": "impossible",
+    "validation": 0.0991,
+    "greedy": 1.1592,
+    "exact": null,
+    "recovery": 0.0577,
+    "comparison": 0.0003,
+    "status": "INFEASIBLE",
+    "O0": {
+      "violations": [
+        "Day 1 · required work exceeds capacity by deadline",
+        "Day 2 · required work exceeds capacity by deadline",
+        "Capacity or protected time exceeded"
+      ],
+      "weight": 150,
+      "covered": 50,
+      "deferred": 0,
+      "changes": 0,
+      "utilization": 359.6
+    },
+    "peakKiB": 3
+  }
+]

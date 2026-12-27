@@ -1,0 +1,335 @@
+.dt {
+  font-variant-numeric: tabular-nums;
+  --au-detail: var(--os-intel);
+}
+.dt-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(20px, 2.1vw, 32px);
+  border-radius: 24px;
+  border: 1px solid var(--os-border);
+  background:
+    radial-gradient(
+      ellipse at 82% 90%,
+      color-mix(in srgb, var(--os-intel) 22%, transparent),
+      transparent 43%
+    ),
+    linear-gradient(110deg, var(--os-surface), var(--os-tint));
+}
+.dt-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 40%;
+  z-index: -2;
+  background: repeating-radial-gradient(
+    ellipse at 70% 85%,
+    transparent 0 27px,
+    color-mix(in srgb, var(--os-primary) 13%, transparent) 28px 29px,
+    transparent 30px 45px
+  );
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+.dt-hero img {
+  position: absolute;
+  right: 7%;
+  width: min(28%, 194px);
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.dt-hero h1 {
+  font-size: clamp(30px, 3.8vw, 49px);
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  font-weight: 660;
+  margin: 6px 0;
+}
+.dt-hero .actions {
+  margin-top: 20px;
+}
+.dt-hero select {
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--os-control);
+  background: var(--os-surface);
+  color: var(--os-ink);
+  border-radius: 14px;
+}
+.dt-hero .os-kicker,
+.dt-status strong,
+.dt-plot + figcaption span:first-child,
+.dt-big,
+.dt-insight summary strong {
+  color: var(--os-primary);
+}
+.dt-status,
+.dt-row,
+.dt-options,
+.dt figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dt-status,
+.dt-row {
+  justify-content: space-between;
+  color: var(--os-muted);
+  font-size: 13px;
+}
+.dt-status {
+  padding: 0 6px;
+}
+.dt-row {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--os-border);
+}
+.dt-row b,
+.dt-proof h3 {
+  color: var(--os-ink);
+}
+.dt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(295px, 1fr);
+  gap: var(--os-gap);
+}
+.dt p,
+.dt-proof p,
+.dt small,
+.dt-proof small {
+  color: var(--os-muted);
+  line-height: 1.6;
+}
+.dt small,
+.dt-proof small {
+  font-size: 12px;
+}
+.dt-options {
+  gap: 6px;
+}
+.dt-options button {
+  border: 1px solid var(--os-border);
+  background: var(--os-subtle);
+  padding: 7px 13px;
+  border-radius: 14px;
+  text-transform: capitalize;
+  color: var(--os-muted);
+  min-height: 44px;
+}
+.dt-options button[aria-pressed="true"] {
+  background: var(--os-primary);
+  color: var(--os-on-primary);
+  border-color: transparent;
+  font-weight: 600;
+}
+.dt-plot {
+  height: 235px;
+  min-width: 0;
+}
+.dt figcaption {
+  font-size: 13px;
+  margin: 8px 0;
+  color: var(--os-intel);
+}
+.dt-chart figure {
+  min-width: 0;
+}
+.dt-chart figure p,
+.dt-insight p {
+  font-size: 13px;
+}
+.dt-days > div {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: 36px 1fr auto auto;
+  min-height: 39px;
+}
+.dt-track,
+.dt-days span {
+  display: block;
+  background: var(--os-border);
+  height: 7px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.dt-track i,
+.dt-days i {
+  background: linear-gradient(90deg, var(--os-primary), var(--os-info));
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.dt-days > div:nth-child(n + 6) i {
+  background: var(--os-intel);
+}
+.dt-big {
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 660;
+}
+.dt-big small {
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+.dt-lead {
+  border-radius: 14px;
+  background: var(--os-subtle);
+  padding: 16px;
+}
+.dt-lead p {
+  margin: 6px 0;
+}
+.dt-lead .os-kicker {
+  color: var(--os-intel);
+}
+.dt-metrics {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+}
+.dt-metrics button {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  text-align: left;
+  border-radius: 16px;
+  background: var(--os-subtle);
+  padding: 16px;
+  color: var(--os-ink);
+  border: 1px solid transparent;
+}
+.dt-metrics button:hover,
+.dt-options button:hover {
+  border-color: var(--os-primary);
+}
+.dt-metrics button span {
+  color: var(--os-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dt-metrics strong {
+  font-weight: 620;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+.dt summary {
+  cursor: pointer;
+  align-content: center;
+  min-height: 44px;
+}
+.dt-insight {
+  border-top: 1px solid var(--os-border);
+}
+.dt-insight summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+}
+.dt-insight summary small {
+  display: block;
+}
+.dt-insight[open] summary svg {
+  transform: rotate(90deg);
+}
+.dt-insight > div {
+  padding: 10px 0 18px;
+}
+.dt-insight button {
+  justify-self: start;
+}
+.dt-proof {
+  padding: 22px;
+  overflow-wrap: anywhere;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+.dt-proof .os-section {
+  position: sticky;
+  top: 0;
+  background: var(--os-surface);
+}
+.dt table {
+  width: 100%;
+  text-align: right;
+  font-size: 13px;
+}
+.dt th,
+.dt td {
+  padding: 6px 0;
+}
+.dt th:first-child,
+.dt td:first-child {
+  text-align: left;
+}
+.dt-loading {
+  min-height: 450px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dt-loading,
+  .dt-metrics,
+  .dt-status,
+  .dt-list,
+  .dt-plot,
+  .dt-days,
+  .dt-insight[open] > div {
+    animation: os-in 245ms var(--os-ease);
+  }
+  .dt-track i,
+  .dt-days i {
+    transform-origin: left;
+    animation: dt-fill 300ms var(--os-ease);
+  }
+  .dt-options button {
+    transition: background-color 165ms;
+  }
+}
+@keyframes dt-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 820px) {
+  .dt-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .dt-hero img {
+    top: 12px;
+    right: 10px;
+    transform: none;
+    width: 25%;
+  }
+  .dt-hero p {
+    max-width: 76%;
+  }
+  .dt-hero .actions > * {
+    flex: auto;
+  }
+  .dt-options button {
+    padding: 7px 10px;
+  }
+  .dt-plot {
+    height: 190px;
+  }
+  .dt-hero {
+    padding: 16px;
+  }
+  .dt-days > div {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .dt-days small {
+    font-size: 11px;
+  }
+}
