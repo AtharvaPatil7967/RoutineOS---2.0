@@ -1,4 +1,4 @@
-# Database plan · schema 3.8
+# Database plan · schema 3.9
 
 The repository uses [Prisma schema](../../prisma/schema.prisma) plus ordered SQL upgrades. There is no Prisma migration-history directory to deploy blindly.
 
@@ -8,13 +8,13 @@ The repository uses [Prisma schema](../../prisma/schema.prisma) plus ordered SQL
 |Chat and execution|AIConversation, AIMessage, Habit, HabitCheck, FocusSession, RoutineTemplate, GoalRevision|
 |Intelligence|IntelligenceSnapshot, SimulationScenario, PlanProposal, PersonalExperiment|
 |Graph, learning and life|MemoryControl, KnowledgeNode, KnowledgeEdge, LearningRecord, LifeRecord|
-|Integration|CalendarCommitment, SyncReceipt|
+|Integration|CalendarCommitment, SyncReceipt, HistoryImport|
 
 ## Verified local paths
 
-For an empty preview, the [launcher](../../scripts/dev-isolated.mjs) provisions the Prisma shape then installs the 3.x triggers and protections. The [upgrade rehearsal](../../tests/integration.mjs) creates a five-table synthetic legacy schema. It checks original values, revoked role access and rollback. Its first transaction applies 2.0, protect-existing-tables, 2.1-local, 3.7-copilot-local and 3.8-integrations-local. These last two depend on the chat and user tables. The second applies 3.0 through 3.6 in order for intelligence, simulation, optimization, experiments, graph, learning and life. Both rollback and commit paths were exercised. New deployment design should preserve that tested dependency order until revalidated.
+For an empty preview, the [launcher](../../scripts/dev-isolated.mjs) provisions the Prisma shape then installs the 3.x triggers and protections. The [upgrade rehearsal](../../tests/integration.mjs) creates a five-table synthetic legacy schema. It checks original values, revoked role access and rollback. Its first transaction applies 2.0, protect-existing-tables, 2.1-local, 3.7-copilot-local, 3.8-integrations-local and [3.9-history-local](../../prisma/upgrades/3.9-history-local.sql). The import receipts require the User table. The second transaction applies 3.0 through 3.6 in order for intelligence, simulation, optimization, experiments, graph, learning and life. Preserve that dependency order until revalidated.
 
-After shutdown of the first test process, [restoration](../../tests/restore.mjs) creates a separate backup database, then a separate restored database, compares all row digests and counts, constraints, owner metadata and RLS flags and verifies Prisma reads under the application role. The 1,472 rows matched. This is same-cluster recovery only.
+After shutdown of the first test process, [restoration](../../tests/restore.mjs) creates a separate backup database, then a separate restored database, compares all row digests and counts, constraints, owner metadata and RLS flags across 24 tables and verifies Prisma reads under the application role. This is same-cluster recovery only.
 
 ## Future authorized environment
 

@@ -14,7 +14,10 @@ export async function GET(req: Request) {
     if (probe === "compute") ok = await healthy();
     else {
       // Verify the release schema and the runtime role without reading account data.
-      await db.$queryRaw`SELECT s."blockExternal", c.uid, r.mutation FROM "UserSettings" s, "CalendarCommitment" c, "SyncReceipt" r LIMIT 0`;
+      await db.$queryRaw`SELECT s."blockExternal", c.uid, r.mutation,
+        h.id, h."userId", h.rows, h."createdAt", h."rolledBackAt"
+        FROM "UserSettings" s, "CalendarCommitment" c, "SyncReceipt" r,
+        "HistoryImport" h LIMIT 0`;
       ok = true;
     }
   } catch {

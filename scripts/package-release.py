@@ -14,7 +14,7 @@ eslint.config.mjs postcss.config.mjs .dockerignore .gitattributes compose.yaml
 .github/workflows/verify-release.yml prisma/schema.prisma
 deploy/config.mjs deploy/secrets.mjs deploy/profile.mjs deploy/bootstrap.mjs
 deploy/init-role.sh deploy/local.env.example deploy/Dockerfile.web deploy/Dockerfile.worker
-scripts/package-release.py scripts/check-release.mjs scripts/evaluate-routing.ts
+scripts/package-release.py scripts/check-release.mjs scripts/check-staging-target.ts scripts/evaluate-routing.ts
 scripts/test-study-input.ts scripts/test-duration-calculations.ts scripts/local-processes.mjs
 scripts/compute-local.mjs scripts/dev-isolated.mjs intelligence-service/requirements.txt
 intelligence-service/tests/synthetic.csv""".split()

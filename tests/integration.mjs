@@ -128,6 +128,7 @@ try {
   ];
   const legacySchema = join(databaseDir, "legacy.prisma");
   const schema = readFileSync("prisma/schema.prisma", "utf8")
+    .replace(/\r\n/g, "\n")
     .split("model AIConversation {")[0].replace(/^  blockExternal +[^\n]+\n/m,"").replace(/^  interventions +Json\?\n/m,"")
     .replace(
       /^  (conversations|habits|sessions|templates|revisions|intelligence|scenarios|proposals|experiments|memoryControls|knowledgeNodes|lifeRecords|commitments|receipts|imports|original) +[^\n]+\n/gm,
@@ -386,6 +387,16 @@ try {
     return response.headers.get("x-request-id");
   };
   assert.notEqual(await probe("live",200),await probe("ready",200));
+  // Simulate an incomplete 3.9 upgrade in this disposable cluster only.
+  await client.query('ALTER TABLE "HistoryImport" RENAME TO "PendingHistoryImport"');
+  try {
+    await probe("ready",503);
+    await probe("live",200);
+  } finally {
+    await client.query('ALTER TABLE "PendingHistoryImport" RENAME TO "HistoryImport"');
+  }
+  await probe("ready",200);
+  console.log("PASS readiness rejects a missing history table and recovers after restoration");
   await probe("compute",compute?200:503);
   await probe("bad",400);
   assert.equal(

@@ -5,7 +5,7 @@ Launch from a clean extracted candidate using [README](../../README.md). The lau
 |Probe|Expected|Response to failure|
 |---|---|---|
 |GET /api/health|200 live|Check the process, port and startup errors.|
-|GET /api/health?probe=ready|200 ready on the release schema|503 means inspect database reachability, 3.8 schema and selected read permissions. Use an authenticated read to verify ordinary operation.|
+|GET /api/health?probe=ready|200 when selected release columns are readable|On 503 inspect database reachability, the 3.9 HistoryImport upgrade and runtime read permissions. Verify ordinary operation with an authenticated read. Readiness cannot certify RLS or hosted permissions.|
 |GET /api/health?probe=compute|200 ready|503 means disable dependent workflows, check loopback address, token pair and worker status. Ordinary logging can continue with DB access.|
 
 Return only coarse statuses. Restrict detailed probes at future ingress. A fresh x-request-id is assigned in the proxy and forwarded to the request and response. Probe failures and unhandled Next request errors emit bounded JSON events. Use timestamp, event and ID to correlate. Do not attach raw errors, URLs, SQL arguments, session cookies, provider payloads, transcripts, journal content or downloads. The hooks do not replace process supervision. Track probe failures, response times, CPU seconds, memory peaks, disk and last verified restore. No unattended backup or alert schedule was enabled.
