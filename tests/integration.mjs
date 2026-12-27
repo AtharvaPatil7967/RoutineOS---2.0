@@ -130,7 +130,7 @@ try {
   const schema = readFileSync("prisma/schema.prisma", "utf8")
     .split("model AIConversation {")[0].replace(/^  blockExternal +[^\n]+\n/m,"").replace(/^  interventions +Json\?\n/m,"")
     .replace(
-      /^  (conversations|habits|sessions|templates|revisions|intelligence|scenarios|proposals|experiments|memoryControls|knowledgeNodes|lifeRecords|commitments|receipts|original) +[^\n]+\n/gm,
+      /^  (conversations|habits|sessions|templates|revisions|intelligence|scenarios|proposals|experiments|memoryControls|knowledgeNodes|lifeRecords|commitments|receipts|imports|original) +[^\n]+\n/gm,
       "",
     );
   writeFileSync(legacySchema, schema);
@@ -209,8 +209,9 @@ try {
       await legacy.query(readFileSync("prisma/upgrades/2.1-local.sql", "utf8"));
       await legacy.query(readFileSync("prisma/upgrades/3.7-copilot-local.sql","utf8"));
       await legacy.query(readFileSync("prisma/upgrades/3.8-integrations-local.sql","utf8"));
+      await legacy.query(readFileSync("prisma/upgrades/3.9-history-local.sql","utf8"));
       await legacy.query(finish);
-      assert.equal((await legacy.query(`SELECT to_regclass('public."CalendarCommitment"') IS NULL AND to_regclass('public."SyncReceipt"') IS NULL AS absent`)).rows[0].absent,finish==="ROLLBACK");
+      assert.equal((await legacy.query(`SELECT to_regclass('public."CalendarCommitment"') IS NULL AND to_regclass('public."SyncReceipt"') IS NULL AND to_regclass('public."HistoryImport"') IS NULL AS absent`)).rows[0].absent,finish==="ROLLBACK");
       assert.equal((await legacy.query(`SELECT count(*)::int AS n FROM information_schema.columns WHERE table_schema='public' AND (table_name='AIMessage' AND column_name IN ('requestKey','copilot') OR table_name='UserSettings' AND column_name IN ('interventions','blockExternal'))`)).rows[0].n,finish==="ROLLBACK"?0:4);
     };
     await migrate("ROLLBACK");
@@ -291,7 +292,7 @@ try {
       "HabitCheck",
       "FocusSession",
       "RoutineTemplate",
-      "GoalRevision", "CalendarCommitment","SyncReceipt",
+      "GoalRevision", "CalendarCommitment","SyncReceipt","HistoryImport",
     ];
     const permissions = await legacy.query(
       "SELECT relname, relrowsecurity, pg_get_userbyid(relowner) AS owner FROM pg_class WHERE relnamespace='public'::regnamespace AND relname=ANY($1)",
@@ -341,7 +342,7 @@ try {
       }
     }
     console.log(
-      "PASS synthetic legacy row restore and exact comparison before and after additive SQL; all three Data API database roles denied on all twenty-three tables.",
+      "PASS synthetic legacy row restore and exact comparison before and after additive SQL; all three Data API database roles denied on all twenty-four tables.",
     );
   } finally {
     await legacy.end();
@@ -770,6 +771,7 @@ try {
   if (!chrome) throw Error("Set CHROME_PATH to run browser checks.");
   console.log("Testing browser workflows");
   browser = await chromium.launch({ executablePath: chrome, headless: true });
+  if(process.env.ROUTINEOS_INTEGRATIONS==="1")await (await import("./history-ui.mjs")).verifyHistory({call,browser,base,cookie,other})
   if (compute) {
     await verifyReadiness({
       browser,

@@ -1,0 +1,9 @@
+# Life Timeline
+
+Use Calendar → Life Timeline, or /calendar?life=timeline. The initial range covers 30 dates ending at the selected date. Filter by dates, category, projected description or a goal/project graph link. Switch date order, group by day, Monday-start week or calendar month and expand events to inspect their evidence. Enter a milestone explicitly and optionally link an eligible goal or project. Deletion requires confirmation.
+
+The server loads canonical records within the requested date keys. Learning activity, practical confirmations and assessment outcomes use current, non-withdrawn records. Review logs use their actual dates. Goal and project links traverse only explicit PART_OF and CONTRIBUTES_TO paths. A semantic association cannot fabricate progress. Goal attainment compares an available daily observation with the effective dated goal. A plan can expose task-related links at plan granularity.
+
+The query is bounded to 1,100 dates. Source guards include 10,000 habit checks, 5,000 timers, 300 proposals in the query horizon, 40 experiments, 500 combined private entries and the Phase 10 ledger limits. Filtering precedes page slicing. Each page has up to 12 events. For the same day, exact instants come first in ascending order. Date-only ties sort by category and stable ID for presentation. Recent-first reverses date groups only. Offset pages describe a live projection and can move after edits.
+
+Group counts cover all matching events in the group across pages. Study minutes come only from routine study measurements. A filter that excludes those observations cannot show a routine study total. Learning participation remains visible separately. Access to feedback from active memory requires both existing permissions. No significance is inferred from gaps in tracking.

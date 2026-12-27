@@ -58,3 +58,20 @@ __pycache__/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Local imports, exports, backups and generated browser evidence
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+*.csv
+!intelligence-service/tests/synthetic.csv
+*.tsv
+*.dump
+*.zip
+*.sqlite*
+*.key
+*.pfx
+/imports/
+/exports/
+/private/
+/*-ui/

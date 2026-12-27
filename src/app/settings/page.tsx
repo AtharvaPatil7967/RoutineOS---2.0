@@ -3,6 +3,7 @@ import { AppearanceOptions } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/ui/Workspace";
 
 import { CelebrationSetting } from "@/components/Achievement";
+import HistoryCenter from "@/components/HistoryCenter"
 import PrivacyCenter from "@/components/PrivacyCenter"
 import { ReminderSettings } from "@/components/Reminders";
 import React, { useState, useEffect } from "react";
@@ -350,6 +351,7 @@ export default function SettingsPage() {
         </div>
       </form>
 
+      {user && <HistoryCenter key={"history"+user.id} owner={user.id}/>}
       {user && <PrivacyCenter key={user.id} owner={user.id} demo={process.env.NODE_ENV==="development"&&user.email.endsWith("@demo.routine.invalid")}/>}
       {user && <ReminderSettings userId={user.id} />}
       {/* Data Export & Backup Section */}

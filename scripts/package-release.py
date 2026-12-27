@@ -6,9 +6,9 @@ import json
 import re
 
 root = Path(__file__).resolve().parents[1]
-release = "RoutineOS-3.0.0-rc.1"
+release = "RoutineOS-3.0.0-phase15-dev"
 docs = "docs/routineos-3.0/"
-reports = "PHASE_14_EXECUTION_REPORT FINAL_PROJECT_VISION FINAL_SYSTEM_ARCHITECTURE FINAL_MODULE_ACCEPTANCE_MATRIX RESEARCH_EVALUATION_REPORT BASELINE_AND_ABLATION_RESULTS FINAL_ML_EVALUATION FINAL_AGENTIC_AI_EVALUATION PROSPECTIVE_VALIDATION_PLAN DEPLOYMENT_ARCHITECTURE CONTAINERIZATION_GUIDE CI_CD_GUIDE DATABASE_MIGRATION_RELEASE_PLAN PRODUCTION_SECURITY_RELEASE_GATE OPERATIONS_RUNBOOK FINAL_PERFORMANCE_REPORT FINAL_VISUAL_ACCEPTANCE PRODUCT_DEMONSTRATION_GUIDE RELEASE_READINESS ROUTINEOS_3_0_FINAL_REPORT LIVE_INTEGRATION_ACCEPTANCE".split()
+reports = "PHASE_15_IMPORT_CENTER PHASE_14_EXECUTION_REPORT FINAL_PROJECT_VISION FINAL_SYSTEM_ARCHITECTURE FINAL_MODULE_ACCEPTANCE_MATRIX RESEARCH_EVALUATION_REPORT BASELINE_AND_ABLATION_RESULTS FINAL_ML_EVALUATION FINAL_AGENTIC_AI_EVALUATION PROSPECTIVE_VALIDATION_PLAN DEPLOYMENT_ARCHITECTURE CONTAINERIZATION_GUIDE CI_CD_GUIDE DATABASE_MIGRATION_RELEASE_PLAN PRODUCTION_SECURITY_RELEASE_GATE OPERATIONS_RUNBOOK FINAL_PERFORMANCE_REPORT FINAL_VISUAL_ACCEPTANCE PRODUCT_DEMONSTRATION_GUIDE RELEASE_READINESS ROUTINEOS_3_0_FINAL_REPORT LIVE_INTEGRATION_ACCEPTANCE".split()
 fixed = """.gitignore AGENTS.md README.md package.json package-lock.json tsconfig.json next.config.ts
 eslint.config.mjs postcss.config.mjs .dockerignore .gitattributes compose.yaml
 .github/workflows/verify-release.yml prisma/schema.prisma
@@ -44,7 +44,7 @@ out = root / "scratch" / "releases"
 if out.resolve() != out:
     raise SystemExit("Use a normal release directory")
 out.mkdir(parents=True, exist_ok=True)
-manifest = dict(release=release, migration="3.8", files={n: sha256(b).hexdigest() for n,b in files.items()})
+manifest = dict(release=release, migration="3.9", files={n: sha256(b).hexdigest() for n,b in files.items()})
 files["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True)+"\n").encode()
 # Stored entries and fixed metadata make the artifact independent of zlib versions and mtimes.
 archive = out / (release + ".zip")

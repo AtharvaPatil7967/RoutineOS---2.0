@@ -33,6 +33,7 @@ model User {
   lifeRecords LifeRecord[]
   commitments CalendarCommitment[]
   receipts SyncReceipt[]
+  imports HistoryImport[]
 }
 
 model DailyRoutine {
@@ -394,4 +395,14 @@ model SyncReceipt {
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
 
   @@id([userId,mutation])
+}
+
+model HistoryImport {
+  id String @id
+  userId String
+  rows Json
+  createdAt DateTime @default(now())
+  rolledBackAt DateTime?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId,createdAt])
 }

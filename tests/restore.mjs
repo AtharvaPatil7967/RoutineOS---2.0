@@ -41,7 +41,7 @@ export async function restoreCheck(pg, url) {
           "select relname,relrowsecurity,pg_get_userbyid(relowner) as owner from pg_class where relnamespace='public'::regnamespace and relkind='r' order by 1",
         )
       ).rows;
-      assert.equal(tables.length, 23);
+      assert.equal(tables.length, 24);
       const stats = (
         await client.query(
           "select current_setting('server_version') version,pg_database_size(current_database()) bytes",

@@ -1,4 +1,6 @@
-# RoutineOS 3.0 · local release candidate 1
+# RoutineOS 3.0 · Phase 15 development
+
+The frozen release candidate is tagged `v3.0.0-rc.1`. This branch adds the [Historical Data Import Center](docs/routineos-3.0/PHASE_15_IMPORT_CENTER.md) in Settings and requires the additive 3.9 schema upgrade. Keep original records and backup files outside Git. Older reports describe earlier versions.
 
 RoutineOS connects daily logging, planning, personal experiments and learning evidence. **Local engineering accepted. Hosted release blocked by unresolved Supabase permissions.** Forecasts are statistical. The evaluation uses synthetic data. No personal effectiveness claim is implied.
 

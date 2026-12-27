@@ -1,0 +1,7 @@
+# Assessment engine · exact-v1
+
+An author supplies 1–15 prompts per version. A choice has 2–6 distinct options and a key among them. Boolean keys use True or False. Exact text comparison trims boundaries, collapses whitespace and ignores case. Open and recall items use explicit Full, Partial or Again ratings. The user can compare these to the rubric after submission.
+
+The submitted answer and rating arrays must match the version and ordering. The server tallies correct, incorrect, unanswered and attempted questions. A scored attempt needs at least one answered objective item. Its percentage is 100 × correct / all objective items, including blank objective items in the denominator. Manual items never enter that denominator. An all-blank submission and a purely manual assessment have no objective percentage. For instance, two correct, one incorrect and one blank scored item produce 50%.
+
+GET strips keys and rubrics. A valid submission returns corrections once for the current result view. Stored attempts retain per-question outcomes and method without the raw answer text. A unique token prevents duplicate submission in the same account and source. Another deliberate attempt uses a new token. Corrections withdraw a result. Revising a key publishes a new row with incremented revision, preserving the old version's history. Prior attempts are never silently rescored. This is a personal study tool with no proctoring or independent validation of keys.

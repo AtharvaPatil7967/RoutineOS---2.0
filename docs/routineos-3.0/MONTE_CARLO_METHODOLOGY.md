@@ -1,0 +1,9 @@
+# Monte Carlo methodology
+
+The optional [sampler](../../intelligence-service/app/experiments.py) is an explicit hypothetical experiment. It requires a feasible base ledger, a positive trial count up to 5,000 and both 0 ≤ low < high ≤ 100. Zero trials, a missing bound or a conflict returns a null experiment with the ledger intact. Reversed bounds fail validation. Historical observations alone never enable a distribution.
+
+A fresh Python Random instance uses the supplied integer seed per proposal. Each trial draws one uniform percentage in the entered range. It applies the same draw to all study minutes due by the deadline. This models common variation across the horizon, including existing kept study. It imposes perfect dependence of daily rates within that trial. Other time allocations and observed progress are fixed. No independence between days, calibrated residual distribution or causal effect is asserted.
+
+For each draw compute completed study and max(0, target − observed − completed). Count the unrounded gaps equal to zero. Report arithmetic mean, median and sorted values at zero-based indices floor((n−1)/10) and n−1−floor((n−1)/10) for both quantities. Summaries are rounded to hundredths of a minute. The chart displays those empirical quantiles. Small runs can give coarse ranges. The hit count over trials measures frequency under those assumptions only.
+
+The same inputs, seed, ledger, algorithm and runtime reproduce the results. Equivalent seeds across drafts reuse a common random stream. The [synthetic check](../../intelligence-service/tests/test_simulation.py) repeated 500 trials with seed 45 and changed to seed 43. The 60–80% bounds on 240 minutes permit only 144–192 minutes, so no trial reached 200. No real-world success probability or confidence interval was estimated.
