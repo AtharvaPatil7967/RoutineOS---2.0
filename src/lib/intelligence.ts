@@ -137,52 +137,8 @@ const response = z.strictObject({
 type Result = z.infer<typeof response>;
 export type Owner = { id: string; email: string };
 export type Tx = Prisma.TransactionClient;
-const token = () => process.env.ROUTINEOS_COMPUTE_TOKEN;
-export function local() {
-  const base = process.env.ROUTINEOS_COMPUTE_URL;
-  const key = token();
-  if (
-    !base ||
-    !/^http:\/\/127\.0\.0\.1:[1-9]\d{3,4}$/.test(base) ||
-    !key ||
-    !digest.safeParse(key).success ||
-    process.env.VERCEL
-  )
-    throw Error("disabled");
-  const dbUrl = new URL(process.env.DATABASE_URL ?? "");
-  if (
-    dbUrl.hostname !== "127.0.0.1" ||
-    !["/routineos_test", "/postgres"].includes(dbUrl.pathname) ||
-    dbUrl.search ||
-    dbUrl.protocol !== "postgresql:"
-  )
-    throw Error("local only");
-  return { base, key };
-}
-export async function request(path: string, body?: string, grant?: string) {
-  const { base, key } = local();
-  const result = await fetch(base + "/internal/v1/" + path, {
-    headers: {
-      Authorization: "Bearer " + key,
-      ...(grant
-        ? {
-            "X-Model-Grant": createHmac("sha256", key)
-              .update("forecast:" + grant)
-              .digest("hex"),
-          }
-        : {}),
-      "Content-Type": "application/json",
-    },
-    body,
-    method: body ? "POST" : "GET",
-    signal: AbortSignal.timeout(4000),
-    cache: "no-store",
-    redirect: "error",
-  });
-  const length = Number(result.headers.get("content-length"));
-  if (!result.ok || !length || length > 4000000) throw Error("service");
-  return result.json() as Promise<unknown>;
-}
+import { computeConnection as local, computeRequest as request } from "./computeTransport";
+export { local, request };
 export async function healthy() {
   try {
     return z

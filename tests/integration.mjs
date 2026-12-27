@@ -110,7 +110,7 @@ try {
   }
   client = pg.getPgClient("routineos_test", "127.0.0.1");
   await client.connect();
-  // Use a non-superuser owner for both the pre-upgrade schema and the application.
+  // Reproduce the legacy owner first, then split off migration privileges.
   await client.query(
     "CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS; CREATE ROLE routineos_app LOGIN PASSWORD '" +
       secret +
@@ -373,9 +373,27 @@ try {
         await legacy.query("RESET ROLE");
       }
     }
-    console.log(
-      "PASS synthetic legacy row restore and exact comparison before and after additive SQL; all three Data API database roles denied on all twenty-four tables.",
-    );
+    console.log("PASS synthetic legacy row restore and exact comparison before and after additive SQL; all three Data API database roles denied on all twenty-four tables.");
+    await legacy.query(readFileSync("tests/roles-local.sql","utf8"));
+    await legacy.query("BEGIN; SET LOCAL ROLE routineos_app");
+    try {
+      const info = await legacy.query(`SELECT count(*)::int AS n, bool_and(row_security_active(oid)) AS protected
+        FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind='r'`);
+      assert.deepEqual(info.rows[0], {n:24,protected:true});
+      assert.equal((await legacy.query(`SELECT rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR
+        has_schema_privilege(current_user,'public','CREATE') OR pg_has_role(current_user,'routineos_migrator','MEMBER') AS privileged
+        FROM pg_roles WHERE rolname=current_user`)).rows[0].privileged,false);
+      assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,0);
+      await legacy.query("SELECT set_config('routineos.owner_id','legacy-owner',true)");
+      assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,1);
+      await legacy.query("SELECT set_config('routineos.owner_id','other-owner',true)");
+      assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,0);
+    } finally { await legacy.query("ROLLBACK"); }
+    await legacy.query("BEGIN; SET LOCAL ROLE routineos_app");
+    assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,0);
+    await legacy.query("ROLLBACK");
+    env.ROUTINEOS_SCOPED_DB = "1";
+    console.log("PASS runtime owns no tables, RLS active on 24, context reset and migration privileges separated");
   } finally {
     await legacy.end();
   }
@@ -447,10 +465,16 @@ try {
   );
   console.log("Testing authenticated APIs");
   await (await import("./authorization.mjs")).verifyEndpoints(base);
+  const disposable = {email:"erasure@example.invalid",password:randomBytes(24).toString("hex")};
+  await call("auth/register",{method:"POST",body:disposable});
+  const fresh = (await call("auth/login",{method:"POST",body:disposable})).headers.get("set-cookie").split(";")[0];
+  await call("auth/me",{cookie:fresh});
+  await call("integrations",{method:"POST",cookie:fresh,body:{action:"erase",owner:(await (await call("auth/me",{cookie:fresh})).json()).user.id,password:disposable.password,confirm:"DELETE"}});
+  await call("auth/me",{cookie:fresh,expected:401});
   const owner = {
     email: "owner@example.invalid",
     name: "Fixture",
-    password: "test-only-strong-pass",
+    password: randomBytes(24).toString("hex"),
   };
   const cookie = (
     await call("auth/register", { method: "POST", body: owner })
@@ -1120,6 +1144,7 @@ try {
   }
   const nextPort = await port();
   const abortFile = join(databaseDir, "provider-stream-aborted");
+  const fixtureKey = randomBytes(24).toString("hex");
   if(process.platform==="win32"&&process.env.ROUTINEOS_INTEGRATIONS==="1"&&Number.isInteger(server.pid)){
     console.log("Next CPU seconds and peak working bytes",execFileSync("powershell.exe",["-NoProfile","-Command","Get-Process -Id "+server.pid+" | Select-Object CPU,PeakWorkingSet64 | ConvertTo-Json -Compress"],{windowsHide:true,encoding:"utf8"}).trim())
   }
@@ -1149,7 +1174,7 @@ try {
       env: {
         ...env,
         AI_PROVIDER: "openai",AI_EXTERNAL_ENABLED:"1",AI_MODEL:"isolated-test-model",
-        OPENAI_API_KEY: "isolated-fixture-only",
+        OPENAI_API_KEY: fixtureKey,
         ROUTINEOS_FIXTURE_ABORT_FILE: abortFile,
       },
       windowsHide: true,
@@ -1248,7 +1273,7 @@ try {
   console.log(
     "PASS provider-fixture streaming, numeric grounding, multi-turn persistence, ownership, rename, deletion, extraction and provider errors.",
   );
-  await verifyProviderControls({ browser, base, cookie: other, abortFile });
+  await verifyProviderControls({ browser, base, cookie: other, abortFile, fixtureKey });
   await call("routines/" + routine.id, { method: "DELETE", cookie });
   await call("auth/logout", { method: "POST", cookie });
   console.log(

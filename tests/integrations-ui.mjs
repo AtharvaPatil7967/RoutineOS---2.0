@@ -409,6 +409,14 @@ print(json.dumps([[r["owner"],r["id"],r["day"],r["study"]] for r in rows]))`,
     "PASS synthetic CSV normalized rows, owner, transactional duplicate replay and forced rollback",
   );
   await post({ action: "erase", confirm: "DELETE", password: "invalid" }, 403);
+  // Validate cascade behavior with the exact runtime role, then undo the fixture operation.
+  await client.query("BEGIN; SET LOCAL ROLE routineos_app");
+  try {
+    await client.query("SELECT set_config('routineos.owner_id',$1,true)", [uid]);
+    assert.equal((await client.query('DELETE FROM "User" WHERE id=$1',[uid])).rowCount,1);
+  } finally {
+    await client.query("ROLLBACK");
+  }
   await post({ action: "erase", confirm: "DELETE", password: owner.password });
   for (const t of [
     "CalendarCommitment",

@@ -80,6 +80,7 @@ export async function restoreCheck(pg, url) {
       })) catalog[key] = (await client.query(query)).rows;
       assert.ok(catalog.indexes.length >= tables.length && catalog.indexes.every(i => i.indisvalid && i.indisready));
       assert.ok(tables.every(t => t.relrowsecurity));
+      assert.ok(tables.every(t => t.owner === "routineos_migrator"));
       console.log("Catalog", name, "indexes", catalog.indexes.length, "policies", catalog.policies.length,
         "triggers", catalog.triggers.length, "constraints", constraints.length,
         "app owned", tables.filter(t => t.owner === "routineos_app").length);
@@ -93,7 +94,11 @@ export async function restoreCheck(pg, url) {
   d.pathname = "/routineos_restore";
   const app = new PrismaClient({ datasourceUrl: d.toString() });
   try {
-    const a = await app.user.findUniqueOrThrow({
+    const a = await app.$transaction(async tx => {
+      await tx.$queryRaw`SELECT set_config('routineos.login_email','owner@example.invalid',true)`;
+      const {id} = await tx.user.findUniqueOrThrow({where:{email:"owner@example.invalid"},select:{id:true}});
+      await tx.$queryRaw`SELECT set_config('routineos.owner_id',${id},true)`;
+      return tx.user.findUniqueOrThrow({
       where: { email: "owner@example.invalid" },
       include: {
         routines: true,
@@ -102,6 +107,7 @@ export async function restoreCheck(pg, url) {
         settings: true,
         plans: true,
       },
+      });
     });
     assert.ok(a.routines.length && a.routines.every((r) => r.userId === a.id));
     assert.ok(a.plans.every((p) => p.userId === a.id));

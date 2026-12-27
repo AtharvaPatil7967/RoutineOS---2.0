@@ -14,14 +14,14 @@ eslint.config.mjs postcss.config.mjs .dockerignore .gitattributes compose.yaml
 .github/workflows/verify-release.yml prisma/schema.prisma
 deploy/config.mjs deploy/secrets.mjs deploy/profile.mjs deploy/bootstrap.mjs
 deploy/init-role.sh deploy/local.env.example deploy/Dockerfile.web deploy/Dockerfile.worker
-scripts/package-release.py scripts/check-release.mjs scripts/check-staging-target.ts scripts/evaluate-routing.ts
+scripts/package-release.py scripts/check-release.mjs scripts/check-staging-target.ts scripts/evaluate-routing.ts scripts/scan-secrets.py
 scripts/test-study-input.ts scripts/test-duration-calculations.ts scripts/local-processes.mjs
 scripts/compute-local.mjs scripts/dev-isolated.mjs intelligence-service/requirements.txt
 intelligence-service/tests/synthetic.csv""".split()
 inputs = set(fixed + [docs + name + ".md" for name in reports])
 patterns = """src/**/*.ts src/**/*.tsx src/**/*.json src/**/*.css src/app/favicon.ico
 public/*.svg public/*.png public/*.webp public/aurora/*.webp public/offline.html public/sw.js
-prisma/upgrades/*.sql tests/*.test.ts tests/*.mjs intelligence-service/*.py
+prisma/upgrades/*.sql tests/*.test.ts tests/*.mjs tests/roles-local.sql intelligence-service/*.py
 intelligence-service/app/*.py intelligence-service/tests/test_*.py
 docs/routineos-3.0/rc1/*.png docs/routineos-3.0/rc1/*.json""".split()
 for pattern in patterns:

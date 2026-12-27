@@ -1,6 +1,6 @@
 import { rateLimit } from "@/lib/rateLimit";
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@/lib/db";
+import { withLogin } from "@/lib/db";
 import { hashPassword, signToken, TOKEN_COOKIE } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
@@ -21,16 +21,16 @@ export async function POST(req: NextRequest) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || normalizedEmail.endsWith("@demo.routine.invalid") || (name != null && (typeof name !== "string" || name.length > 120))) {
       return NextResponse.json({ error: "Check your name and email address." }, { status: 400 });
     }
-    const existingUser = await prisma.user.findUnique({
+    const existingUser = await withLogin(normalizedEmail, tx => tx.user.findUnique({
       where: { email: normalizedEmail },
-    });
+    }));
 
     if (existingUser) {
       return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
     }
 
     const passwordHash = await hashPassword(password);
-    const user = await prisma.user.create({
+    const user = await withLogin(normalizedEmail, tx => tx.user.create({
       data: {
         email: normalizedEmail,
         passwordHash,
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
         name: true,
         createdAt: true,
       },
-    });
+    }));
 
     const token = signToken({ userId: user.id, email: user.email });
 
