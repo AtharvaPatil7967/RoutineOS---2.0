@@ -13,6 +13,7 @@ fixed = """.gitignore AGENTS.md README.md package.json package-lock.json tsconfi
 eslint.config.mjs postcss.config.mjs .dockerignore .gitattributes compose.yaml
 .github/workflows/verify-release.yml prisma/schema.prisma
 deploy/config.mjs deploy/secrets.mjs deploy/profile.mjs deploy/bootstrap.mjs
+deploy/staging-init.sql deploy/staging-verify.sql
 deploy/init-role.sh deploy/local.env.example deploy/Dockerfile.web deploy/Dockerfile.worker
 scripts/package-release.py scripts/check-release.mjs scripts/check-staging-target.ts scripts/evaluate-routing.ts scripts/scan-secrets.py
 scripts/test-study-input.ts scripts/test-duration-calculations.ts scripts/local-processes.mjs

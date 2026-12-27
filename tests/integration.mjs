@@ -393,6 +393,9 @@ try {
     assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,0);
     await legacy.query("ROLLBACK");
     env.ROUTINEOS_SCOPED_DB = "1";
+    if (process.env.ROUTINEOS_SCHEMA_AUDIT === "1") {
+      await (await import("./staging-baseline.mjs")).rehearseStaging(pg, legacy);
+    }
     console.log("PASS runtime owns no tables, RLS active on 24, context reset and migration privileges separated");
   } finally {
     await legacy.end();
