@@ -1,0 +1,9 @@
+# Evidence and provenance
+
+Each latest snapshot binds its user foreign key, source class, as-of instant, algorithm version, digest and strict result. The response adds schema version, owner pseudonym, observation period, zone, computation time, accepted opaque row references, direct observation count, missing civil days, freshness, quality and validation issues. The SHA-256 digest covers the versioned envelope and sorted normalized accepted inputs. It excludes computation time and rejected data. This is an input fingerprint, not a signature.
+
+A source row is an observation or a user-entered plan, goal or schedule. A snapshot is deterministic evidence. Its source list is a conservative dependency set for the entire vector. Individual feature definitions specify narrower required inputs in the [registry](FEATURE_REGISTRY.md). Association, prediction, confirmed preference and experiment result are reserved concepts. None are emitted as Phase 3 evidence. The API returns only readiness summaries. Neither foreign identifiers nor raw evidence lists are browser parameters.
+
+Next.js derives opaque HMAC-SHA256 identifiers separately per owner and source kind using the local service secret. A worker restart with a rotated secret makes previous references unusable and the app requests a fresh calculation. Demo accounts and isolated test databases are treated as synthetic. No result is a personal insight simply because it has an owner.
+
+The [local SQL](../../prisma/upgrades/3.0-local.sql) clears a snapshot on insert, correction or deletion of supporting routine, plan, goal, revision, habit, check or focus rows. Parent deletion covers cascaded children. User deletion cascades to the snapshot. Source changes invalidate even outside a queried period to favor safety. A running page can still show a previously rendered result until it refreshes. No model artifacts, raw notes, hidden memory or immutable personal archives are added.

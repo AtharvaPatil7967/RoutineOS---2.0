@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 
 function shift(day, days) {
@@ -19,7 +20,7 @@ export async function runAcceptanceJourneys({ browser, base, client }) {
       const page = await context.newPage();
       page.setDefaultTimeout(12000);
       const email = "journey-" + width + "@example.invalid",
-        password = "fixture-acceptance-only";
+        password = randomBytes(24).toString("hex");
       const auth = await context.request.post(base + "/api/auth/register", {
         data: { email, password, name: "Avery" },
       });
@@ -305,6 +306,7 @@ export async function runAcceptanceJourneys({ browser, base, client }) {
 }
 
 export async function verifyProviderControls({
+  fixtureKey,
   browser,
   base,
   cookie,
@@ -326,7 +328,7 @@ export async function verifyProviderControls({
       const payload = await r.json();
       assert.equal(payload.provider, "openai");
       assert.equal(
-        JSON.stringify(payload).includes("isolated-fixture-only"),
+        JSON.stringify(payload).includes(fixtureKey),
         false,
       );
       return payload.conversations;

@@ -1,0 +1,9 @@
+# Privacy and deletion
+
+Settings → Privacy center links memory controls, calendar files and Copilot interventions. Memory collection, planning access and interventions start off. External AI needs server configuration and explicit request consent. The account veto blocks draft, planner and assistant provider calls. Browser speech consent remains independent. Keep the tab queue disabled on shared devices.
+
+Deleting an account requires the current password and typing DELETE. Only isolated development demo accounts can skip the password. The owner is resolved from the session and compared with the submitted account. The database removes descendants through foreign keys, including learning via nodes, graph edges, AI messages, plans, receipts, scenarios, experiments and decisions. Requests using the old token cannot resolve a user. The UI clears its pending drafts, broadcasts a session change and returns to sign-in.
+
+Record deletion has narrower scope. Source changes invalidate snapshots, affected scenario reports and linked evidence via 3.x triggers. Plan approvals and restores recheck revisions. Derived views recompute. Check and revision rows cascade with their parents. Stored conversations, independently authored copies, experiment protocols, past approvals and saved reviews can describe earlier states. They are separate historical records and do not prove current facts. Remove those records where supported or erase the account to remove all database copies. A blank source cell cannot retroactively edit an exported file. No archival copy is created on account deletion.
+
+An operator must separately manage downloaded copies, database backups and browser profiles. A restored older backup can reintroduce a deleted account. Before opening it for normal use reconcile subsequent erasures, rotate access secrets and review authorizations. No hosted purge, physical-media sanitization or remote vendor deletion has been verified.

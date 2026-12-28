@@ -106,6 +106,7 @@ try {
       await db.query(readFileSync("prisma/upgrades/3.6-life-local.sql", "utf8"));
       await db.query(readFileSync("prisma/upgrades/3.7-copilot-local.sql", "utf8"));
       await db.query(readFileSync("prisma/upgrades/3.8-integrations-local.sql", "utf8"));
+      await db.query(readFileSync("prisma/upgrades/3.9-history-local.sql", "utf8"));
       await db.query("COMMIT");
     } finally {
       await db.end();

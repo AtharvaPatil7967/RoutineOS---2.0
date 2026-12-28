@@ -1,4 +1,6 @@
-"""Private loopback-only worker. Launch with an allowlisted environment."""
+"""Loopback by default. Hosted mode requires a TLS-terminating trusted ingress."""
+from collections import deque
+import time
 import asyncio
 import json
 import hmac
@@ -21,6 +23,15 @@ from app.features import VERSION, compute
 
 LIMIT = 2_000_000
 TOKEN = os.getenv("ROUTINEOS_COMPUTE_TOKEN", "")
+MODE = os.getenv("ROUTINEOS_COMPUTE_MODE", "local")
+HOSTED = MODE == "hosted"
+HOST = os.getenv("ROUTINEOS_COMPUTE_HOST", "") if HOSTED else "127.0.0.1"
+if MODE not in {"local", "hosted"} or (HOSTED and not re.fullmatch(
+        r"[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.(onrender\.com|up\.railway\.app)", HOST)):
+    raise SystemExit("Invalid compute origin.")
+if HOSTED and any(os.getenv(k) for k in ("DATABASE_URL","DIRECT_URL","JWT_SECRET")):
+    raise SystemExit("Worker must not receive application credentials.")
+WINDOW = deque()
 if not re.fullmatch("[0-9a-f]{64}", TOKEN) or len(set(TOKEN)) < 10:
     raise SystemExit("A random internal token is required.")
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
@@ -34,11 +45,21 @@ def error(status, code):
 async def authenticate(request: Request, call_next):
     key = request.headers.get("authorization", "").encode()
     if (request.headers.get("origin") is not None or request.headers.get("sec-fetch-site")
-            or request.url.hostname != "127.0.0.1"
+            or len(request.headers.getlist("authorization")) != 1
+            or request.url.hostname != HOST
+            or (HOSTED and (request.headers.get("host") != HOST
+                or request.headers.getlist("x-forwarded-proto") != ["https"]))
             or not secrets.compare_digest(key, ("Bearer " + TOKEN).encode())):
         return error(403, "denied")
     if request.url.query:
         return error(400, "query")
+    if HOSTED:
+        now = time.monotonic()
+        while WINDOW and WINDOW[0] <= now - 60:
+            WINDOW.popleft()
+        if len(WINDOW) >= 120:
+            return error(429, "rate_limit")
+        WINDOW.append(now)
     try:
         return await call_next(request)
     except Exception:
@@ -107,10 +128,10 @@ async def run(request: Request):
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("ROUTINEOS_COMPUTE_PORT", "41840"))
+    port = int(os.environ["PORT"] if HOSTED else os.environ.get("ROUTINEOS_COMPUTE_PORT", "41840"))
     if not 1024 <= port <= 65535:
         raise SystemExit("Invalid local compute port.")
-    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, workers=1, access_log=False,
+    server = uvicorn.Server(uvicorn.Config(app, host="0.0.0.0" if HOSTED else "127.0.0.1", port=port, workers=1, access_log=False,
                 proxy_headers=False, log_level="warning", limit_concurrency=8,
                 timeout_keep_alive=3, server_header=False))
     if os.getenv("ROUTINEOS_PARENT_PIPE") == "1":

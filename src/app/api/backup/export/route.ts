@@ -140,6 +140,7 @@ export async function GET(req: NextRequest) {
             },
           }),
           calendar: await tx.calendarCommitment.findMany({ where }),
+          imports:await tx.historyImport.findMany({where}),
           sync: await tx.syncReceipt.findMany({
             where,
             select: { mutation: true, createdAt: true },

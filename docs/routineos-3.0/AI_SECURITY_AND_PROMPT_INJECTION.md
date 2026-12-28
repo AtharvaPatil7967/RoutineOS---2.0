@@ -1,0 +1,9 @@
+# Copilot security and untrusted text
+
+The same-origin proxy and authenticated routes own request handling. Body validation rejects owner arguments, unknown operations and extra proposal payload fields. Tools receive a session principal. Memory tools check both permissions in the database transaction. No provider is a database principal. The gateway cannot dispatch local tools or confirm a proposal.
+
+The router detects common instruction conflicts for local clarification. The authorization boundary is structural. Only a closed set of tools and argument shapes can be reached even if a string contains an unfamiliar instruction. The server extracts counts, criteria results and validated source fields from potentially untrusted records. It does not evaluate journal reasoning, labels or memory prose as code. React presents plain text. Gateway outputs can only select a validated period and known server-rendered fact names. A provider cannot supply UI links or executable HTML.
+
+The [unit suite](../../tests/copilot.test.ts) covers hostile requests, malformed claims, extra parameters, duplicate tools and unsupported selectors. The [integration suite](../../tests/copilot-ui.mjs) uses unrelated accounts, private synthetic instructions in records, duplicate and concurrent decisions, source corrections, opt-in and suppression. The [fixture](../../tests/provider-fixture.mjs) injects an unsupported number, malformed output, delayed streaming and transport failures without any provider request leaving the process.
+
+Current controls use process-local rate and token counters. A distributed deployment would need a shared budget service. Chat receipts preserve historical aggregates and opaque references until conversation deletion or retention cleanup. Review or remove conversations when data sensitivity changes. Synthetic tests are bounded engineering checks and cannot demonstrate immunity to every attack.

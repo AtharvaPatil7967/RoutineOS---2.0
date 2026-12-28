@@ -4,6 +4,7 @@ import { getLocalDateString } from "@/lib/dateUtils";
 import { DayNav, useDay } from "@/components/ui/Day";
 import { moveDay, checkSummary } from "@/lib/dayView";
 import type { Habit, HabitCheck } from "@prisma/client";
+import { applyCheck } from "@/lib/habitView";
 const labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export default function Habits() {
   const [date, setDate] = useDay(),
@@ -17,6 +18,7 @@ export default function Habits() {
   const [loaded, setLoaded] = useState("");
   const [notice, announce] = useState("");
   const [pending, lock] = useState(false);
+  const [preview, setPreview] = useState<HabitCheck | null>(null);
   const monthStart = date.slice(0, 8) + "01";
   const dates = Array.from({ length: 7 }, (_, i) => moveDay(date, i - 6));
   const from = monthStart < dates[0] ? monthStart : dates[0];
@@ -40,7 +42,9 @@ export default function Habits() {
       });
     return () => controller.abort();
   }, [date, from, counter]);
-  async function write(method: string, data: object) {
+  async function write(method: string, data: object, check?: HabitCheck) {
+    if (pending) return false;
+    if (check) setPreview(check);
     setError("");
     announce("");
     lock(true);
@@ -54,13 +58,15 @@ export default function Habits() {
         setError("Check the habit name, schedule and duration.");
         return false;
       }
-      reload((c) => c + 1);
+      if (check) setItems((rows) => applyCheck(rows, check));
+      else reload((c) => c + 1);
       announce("Habit saved.");
       return true;
     } catch {
       setError("Could not save. Try again.");
       return false;
     } finally {
+      setPreview(null);
       lock(false);
     }
   }
@@ -190,7 +196,7 @@ export default function Habits() {
             <p>Your recurring habits will appear here.</p>
           )}
           {loaded === date &&
-            items.map((h) => {
+            (preview ? applyCheck(items, preview) : items).map((h) => {
               const week = checkSummary(h.checks, dates[0], date),
                 month = checkSummary(h.checks, monthStart, date);
               const due =
@@ -247,14 +253,14 @@ export default function Habits() {
                           h.checks.find((c) => c.date === date)?.state ??
                           "unlogged"
                         }
-                        onChange={(e) =>
-                          write("PATCH", {
-                            action: "check",
-                            id: h.id,
-                            date,
-                            state: e.target.value,
-                          })
-                        }
+                        onChange={(e) => {
+                          const state = e.target.value;
+                          void write(
+                            "PATCH",
+                            { action: "check", id: h.id, date, state },
+                            { habitId: h.id, date, state },
+                          );
+                        }}
                       >
                         <option value="unlogged">Scheduled · unlogged</option>
                         <option value="done">Completed</option>

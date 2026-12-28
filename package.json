@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:isolated": "node scripts/dev-isolated.mjs",
+    "prebuild": "tsx scripts/check-preview-compute.ts",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",

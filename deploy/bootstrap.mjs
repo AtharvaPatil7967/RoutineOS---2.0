@@ -11,9 +11,9 @@ try {
   run(["push", "--skip-generate"]);
   const root = "prisma/upgrades/";
   const files = readdirSync(root)
-    .filter((name) => /^3\.[0-8]-.*local\.sql$/.test(name))
+    .filter((name) => /^3\.[0-9]-.*local\.sql$/.test(name))
     .sort();
-  if (files.length !== 9) throw Error();
+  if (files.length !== 10) throw Error();
   run(
     ["execute", "--schema", "prisma/schema.prisma", "--stdin"],
     [

@@ -1,6 +1,6 @@
 import { rateLimit } from "@/lib/rateLimit";
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@/lib/db";
+import { withLogin } from "@/lib/db";
 import { comparePassword, signToken, TOKEN_COOKIE } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
@@ -14,9 +14,9 @@ export async function POST(req: NextRequest) {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    const user = await prisma.user.findUnique({
+    const user = await withLogin(normalizedEmail, tx => tx.user.findUnique({
       where: { email: normalizedEmail },
-    });
+    }));
 
     if (!user || normalizedEmail === "demo@tracker.local" || normalizedEmail.endsWith("@demo.routine.invalid")) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });

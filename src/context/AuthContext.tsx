@@ -14,6 +14,7 @@ export interface User {
   id: string;
   email: string;
   name?: string | null;
+  theme?: string;
 }
 
 interface AuthContextType {

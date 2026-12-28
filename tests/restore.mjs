@@ -41,7 +41,7 @@ export async function restoreCheck(pg, url) {
           "select relname,relrowsecurity,pg_get_userbyid(relowner) as owner from pg_class where relnamespace='public'::regnamespace and relkind='r' order by 1",
         )
       ).rows;
-      assert.equal(tables.length, 23);
+      assert.equal(tables.length, 24);
       const stats = (
         await client.query(
           "select current_setting('server_version') version,pg_database_size(current_database()) bytes",
@@ -71,7 +71,20 @@ export async function restoreCheck(pg, url) {
         "rows",
         rows.reduce((n, r) => n + r.n, 0),
       );
-      return { rows, constraints };
+      const catalog = {};
+      for (const [key, query] of Object.entries({
+        indexes: "SELECT indexrelid::regclass::text AS name, pg_get_indexdef(indexrelid) AS def, indisvalid, indisready FROM pg_index JOIN pg_class ON oid=indrelid WHERE relnamespace='public'::regnamespace ORDER BY 1",
+        triggers: "SELECT pg_get_triggerdef(oid) AS def,tgenabled FROM pg_trigger WHERE NOT tgisinternal AND tgrelid IN (SELECT oid FROM pg_class WHERE relnamespace='public'::regnamespace) ORDER BY 1",
+        policies: "SELECT * FROM pg_policies WHERE schemaname='public' ORDER BY tablename,policyname",
+        grants: "SELECT relname, relacl::text, relforcerowsecurity FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind='r' ORDER BY 1",
+      })) catalog[key] = (await client.query(query)).rows;
+      assert.ok(catalog.indexes.length >= tables.length && catalog.indexes.every(i => i.indisvalid && i.indisready));
+      assert.ok(tables.every(t => t.relrowsecurity));
+      assert.ok(tables.every(t => t.owner === "routineos_migrator"));
+      console.log("Catalog", name, "indexes", catalog.indexes.length, "policies", catalog.policies.length,
+        "triggers", catalog.triggers.length, "constraints", constraints.length,
+        "app owned", tables.filter(t => t.owner === "routineos_app").length);
+      return { rows, constraints, catalog };
     } finally {
       await client.end();
     }
@@ -81,7 +94,11 @@ export async function restoreCheck(pg, url) {
   d.pathname = "/routineos_restore";
   const app = new PrismaClient({ datasourceUrl: d.toString() });
   try {
-    const a = await app.user.findUniqueOrThrow({
+    const a = await app.$transaction(async tx => {
+      await tx.$queryRaw`SELECT set_config('routineos.login_email','owner@example.invalid',true)`;
+      const {id} = await tx.user.findUniqueOrThrow({where:{email:"owner@example.invalid"},select:{id:true}});
+      await tx.$queryRaw`SELECT set_config('routineos.owner_id',${id},true)`;
+      return tx.user.findUniqueOrThrow({
       where: { email: "owner@example.invalid" },
       include: {
         routines: true,
@@ -90,6 +107,7 @@ export async function restoreCheck(pg, url) {
         settings: true,
         plans: true,
       },
+      });
     });
     assert.ok(a.routines.length && a.routines.every((r) => r.userId === a.id));
     assert.ok(a.plans.every((p) => p.userId === a.id));

@@ -110,7 +110,7 @@ try {
   }
   client = pg.getPgClient("routineos_test", "127.0.0.1");
   await client.connect();
-  // Use a non-superuser owner for both the pre-upgrade schema and the application.
+  // Reproduce the legacy owner first, then split off migration privileges.
   await client.query(
     "CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS; CREATE ROLE routineos_app LOGIN PASSWORD '" +
       secret +
@@ -128,9 +128,10 @@ try {
   ];
   const legacySchema = join(databaseDir, "legacy.prisma");
   const schema = readFileSync("prisma/schema.prisma", "utf8")
+    .replace(/\r\n/g, "\n")
     .split("model AIConversation {")[0].replace(/^  blockExternal +[^\n]+\n/m,"").replace(/^  interventions +Json\?\n/m,"")
     .replace(
-      /^  (conversations|habits|sessions|templates|revisions|intelligence|scenarios|proposals|experiments|memoryControls|knowledgeNodes|lifeRecords|commitments|receipts|original) +[^\n]+\n/gm,
+      /^  (conversations|habits|sessions|templates|revisions|intelligence|scenarios|proposals|experiments|memoryControls|knowledgeNodes|lifeRecords|commitments|receipts|imports|original) +[^\n]+\n/gm,
       "",
     );
   writeFileSync(legacySchema, schema);
@@ -209,8 +210,9 @@ try {
       await legacy.query(readFileSync("prisma/upgrades/2.1-local.sql", "utf8"));
       await legacy.query(readFileSync("prisma/upgrades/3.7-copilot-local.sql","utf8"));
       await legacy.query(readFileSync("prisma/upgrades/3.8-integrations-local.sql","utf8"));
+      await legacy.query(readFileSync("prisma/upgrades/3.9-history-local.sql","utf8"));
       await legacy.query(finish);
-      assert.equal((await legacy.query(`SELECT to_regclass('public."CalendarCommitment"') IS NULL AND to_regclass('public."SyncReceipt"') IS NULL AS absent`)).rows[0].absent,finish==="ROLLBACK");
+      assert.equal((await legacy.query(`SELECT to_regclass('public."CalendarCommitment"') IS NULL AND to_regclass('public."SyncReceipt"') IS NULL AND to_regclass('public."HistoryImport"') IS NULL AS absent`)).rows[0].absent,finish==="ROLLBACK");
       assert.equal((await legacy.query(`SELECT count(*)::int AS n FROM information_schema.columns WHERE table_schema='public' AND (table_name='AIMessage' AND column_name IN ('requestKey','copilot') OR table_name='UserSettings' AND column_name IN ('interventions','blockExternal'))`)).rows[0].n,finish==="ROLLBACK"?0:4);
     };
     await migrate("ROLLBACK");
@@ -221,6 +223,17 @@ try {
       absent: true,
       original_grant: true,
     });
+    // Exercise transaction failure before retrying on the disposable database.
+    await legacy.query("BEGIN; SET LOCAL ROLE routineos_app");
+    try {
+      await legacy.query(readFileSync("prisma/upgrades/3.9-history-local.sql", "utf8"));
+      await assert.rejects(legacy.query('INSERT INTO "HistoryImport"(id) VALUES (NULL)'), { code: "23502" });
+    } finally {
+      await legacy.query("ROLLBACK");
+    }
+    assert.equal((await legacy.query(`SELECT to_regclass('public."HistoryImport"') AS receipt`)).rows[0].receipt, null);
+    assert.deepEqual(await capture(), snapshot);
+    console.log("PASS failed history migration rolls back DDL and preserves legacy records");
     await migrate("COMMIT");
     const target = (
       await legacy.query(
@@ -282,6 +295,26 @@ try {
       true,
     );
     console.log("PASS 3.0 rollback, legacy comparison and isolated migration");
+    const audit = readFileSync("prisma/upgrades/audit-access.sql", "utf8")
+      .replace(/^\\set ON_ERROR_STOP on\r?\n/, "");
+    const results = await legacy.query(audit);
+    assert.equal(results.at(-1).command, "ROLLBACK");
+    const inventory = results.find(result => result.fields?.some(f => f.name === "column_select"));
+    assert.equal(new Set(inventory.rows.map(row => row.relname)).size, 24);
+    for (const row of inventory.rows.filter(r => ["anon","authenticated","service_role"].includes(r.role))) {
+      assert.ok(row.rls && !row.column_select && !row.column_write_or_reference && !row.mutation_or_ddl);
+    }
+    console.log("PASS read-only catalog audit verified all 24 tables");
+    if (process.env.ROUTINEOS_SCHEMA_AUDIT === "1") {
+      // Read the synthetic catalog only. Never execute diff output.
+      assert.equal(new URL(env.DATABASE_URL).hostname, "127.0.0.1");
+      const drift = execFileSync(process.execPath, [
+        "node_modules/prisma/build/index.js", "migrate", "diff",
+        "--from-schema-datasource", "prisma/schema.prisma",
+        "--to-schema-datamodel", "prisma/schema.prisma", "--exit-code",
+      ], { env, encoding: "utf8" });
+      console.log("Local schema comparison", drift);
+    }
     assert.deepEqual(await capture(), snapshot);
     const tables = [
       ...legacyTables,
@@ -291,7 +324,7 @@ try {
       "HabitCheck",
       "FocusSession",
       "RoutineTemplate",
-      "GoalRevision", "CalendarCommitment","SyncReceipt",
+      "GoalRevision", "CalendarCommitment","SyncReceipt","HistoryImport",
     ];
     const permissions = await legacy.query(
       "SELECT relname, relrowsecurity, pg_get_userbyid(relowner) AS owner FROM pg_class WHERE relnamespace='public'::regnamespace AND relname=ANY($1)",
@@ -340,9 +373,30 @@ try {
         await legacy.query("RESET ROLE");
       }
     }
-    console.log(
-      "PASS synthetic legacy row restore and exact comparison before and after additive SQL; all three Data API database roles denied on all twenty-three tables.",
-    );
+    console.log("PASS synthetic legacy row restore and exact comparison before and after additive SQL; all three Data API database roles denied on all twenty-four tables.");
+    await legacy.query(readFileSync("tests/roles-local.sql","utf8"));
+    await legacy.query("BEGIN; SET LOCAL ROLE routineos_app");
+    try {
+      const info = await legacy.query(`SELECT count(*)::int AS n, bool_and(row_security_active(oid)) AS protected
+        FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind='r'`);
+      assert.deepEqual(info.rows[0], {n:24,protected:true});
+      assert.equal((await legacy.query(`SELECT rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR
+        has_schema_privilege(current_user,'public','CREATE') OR pg_has_role(current_user,'routineos_migrator','MEMBER') AS privileged
+        FROM pg_roles WHERE rolname=current_user`)).rows[0].privileged,false);
+      assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,0);
+      await legacy.query("SELECT set_config('routineos.owner_id','legacy-owner',true)");
+      assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,1);
+      await legacy.query("SELECT set_config('routineos.owner_id','other-owner',true)");
+      assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,0);
+    } finally { await legacy.query("ROLLBACK"); }
+    await legacy.query("BEGIN; SET LOCAL ROLE routineos_app");
+    assert.equal((await legacy.query('SELECT id FROM "DailyRoutine"')).rowCount,0);
+    await legacy.query("ROLLBACK");
+    env.ROUTINEOS_SCOPED_DB = "1";
+    if (process.env.ROUTINEOS_SCHEMA_AUDIT === "1") {
+      await (await import("./staging-baseline.mjs")).rehearseStaging(pg, legacy);
+    }
+    console.log("PASS runtime owns no tables, RLS active on 24, context reset and migration privileges separated");
   } finally {
     await legacy.end();
   }
@@ -385,6 +439,16 @@ try {
     return response.headers.get("x-request-id");
   };
   assert.notEqual(await probe("live",200),await probe("ready",200));
+  // Simulate an incomplete 3.9 upgrade in this disposable cluster only.
+  await client.query('ALTER TABLE "HistoryImport" RENAME TO "PendingHistoryImport"');
+  try {
+    await probe("ready",503);
+    await probe("live",200);
+  } finally {
+    await client.query('ALTER TABLE "PendingHistoryImport" RENAME TO "HistoryImport"');
+  }
+  await probe("ready",200);
+  console.log("PASS readiness rejects a missing history table and recovers after restoration");
   await probe("compute",compute?200:503);
   await probe("bad",400);
   assert.equal(
@@ -403,10 +467,17 @@ try {
     ),
   );
   console.log("Testing authenticated APIs");
+  await (await import("./authorization.mjs")).verifyEndpoints(base);
+  const disposable = {email:"erasure@example.invalid",password:randomBytes(24).toString("hex")};
+  await call("auth/register",{method:"POST",body:disposable});
+  const fresh = (await call("auth/login",{method:"POST",body:disposable})).headers.get("set-cookie").split(";")[0];
+  await call("auth/me",{cookie:fresh});
+  await call("integrations",{method:"POST",cookie:fresh,body:{action:"erase",owner:(await (await call("auth/me",{cookie:fresh})).json()).user.id,password:disposable.password,confirm:"DELETE"}});
+  await call("auth/me",{cookie:fresh,expected:401});
   const owner = {
     email: "owner@example.invalid",
     name: "Fixture",
-    password: "test-only-strong-pass",
+    password: randomBytes(24).toString("hex"),
   };
   const cookie = (
     await call("auth/register", { method: "POST", body: owner })
@@ -770,6 +841,11 @@ try {
   if (!chrome) throw Error("Set CHROME_PATH to run browser checks.");
   console.log("Testing browser workflows");
   browser = await chromium.launch({ executablePath: chrome, headless: true });
+  if (process.env.ROUTINEOS_PERF_CHECK === "1") {
+    const { verifyDashboard } = await import("./dashboard-performance.mjs");
+    await verifyDashboard({browser,base,cookie,other,call,client});
+  }
+  if(process.env.ROUTINEOS_INTEGRATIONS==="1")await (await import("./history-ui.mjs")).verifyHistory({call,browser,base,cookie,other})
   if (compute) {
     await verifyReadiness({
       browser,
@@ -1075,6 +1151,7 @@ try {
   }
   const nextPort = await port();
   const abortFile = join(databaseDir, "provider-stream-aborted");
+  const fixtureKey = randomBytes(24).toString("hex");
   if(process.platform==="win32"&&process.env.ROUTINEOS_INTEGRATIONS==="1"&&Number.isInteger(server.pid)){
     console.log("Next CPU seconds and peak working bytes",execFileSync("powershell.exe",["-NoProfile","-Command","Get-Process -Id "+server.pid+" | Select-Object CPU,PeakWorkingSet64 | ConvertTo-Json -Compress"],{windowsHide:true,encoding:"utf8"}).trim())
   }
@@ -1104,7 +1181,7 @@ try {
       env: {
         ...env,
         AI_PROVIDER: "openai",AI_EXTERNAL_ENABLED:"1",AI_MODEL:"isolated-test-model",
-        OPENAI_API_KEY: "isolated-fixture-only",
+        OPENAI_API_KEY: fixtureKey,
         ROUTINEOS_FIXTURE_ABORT_FILE: abortFile,
       },
       windowsHide: true,
@@ -1203,7 +1280,7 @@ try {
   console.log(
     "PASS provider-fixture streaming, numeric grounding, multi-turn persistence, ownership, rename, deletion, extraction and provider errors.",
   );
-  await verifyProviderControls({ browser, base, cookie: other, abortFile });
+  await verifyProviderControls({ browser, base, cookie: other, abortFile, fixtureKey });
   await call("routines/" + routine.id, { method: "DELETE", cookie });
   await call("auth/logout", { method: "POST", cookie });
   console.log(
