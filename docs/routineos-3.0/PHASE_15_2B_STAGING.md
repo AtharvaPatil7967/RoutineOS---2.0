@@ -1,6 +1,41 @@
-# Phase 15.2B staging readiness
+# Phase 15.2B hosted execution
 
-**Blocked before hosted installation.** The dashboard identified Routine OS 2.0 in AtharvaPatil7967’s Org, Mumbai, Free, ref `fdqazjrwknzwpfjhffwm`. Table Editor and Schema Visualizer showed no public tables. Security Advisor showed zero errors and zero warnings before installation. No post-installation advisor run is available. The dashboard explicitly excludes project backups on this plan. The Supabase database connector was unavailable during this run. No hosted DDL, login changes, migrations, synthetic writes, deployments or paid changes occurred.
+**Staging database installed and verified.** Production deployment remains gated. The following results supersede the earlier blocked preflight. No application deployment, historical import, paid change or production change took place.
+
+## Installation record
+
+Only Routine OS 2.0 in Mumbai, project `fdqazjrwknzwpfjhffwm`, was targeted. PostgreSQL 17.12 on the direct endpoint authenticated with TLS 1.3 and CA and hostname verification. The replacement administrator credential was passed privately from Windows CurrentUser DPAPI. No credential belongs in this repository.
+
+Preflight found zero public relations, types and functions, no application roles or private schema, and no Supabase migration ledger. The managed default grants were broad. A dedicated owner with restricted defaults created the application objects. The transaction-local target marker supplements certificate and catalog checks.
+
+The empty-database baseline at `33d1c26` was rehearsed and rolled back. The empty catalog was confirmed before installation. The installation transaction checked counts and privileges and rolled back a synthetic savepoint before committing. This is a manual baseline, without a Prisma or Supabase migration history entry. Do not replay it or automatically run a legacy upgrade. Diff future additive migrations against the installed catalog.
+
+- Baseline SHA-256 for the applied bytes is `1325b43f7d2866fbbb72363c0e718f835607d39d7f6938fee57ab705360081f0`.
+- Verified 24 owner-controlled tables with RLS, 209 columns, 28 policies, 57 valid indexes, 57 validated constraints including 25 foreign keys, 37 enabled triggers and nine private trigger functions with fixed search paths.
+- Supabase Security Advisor after installation showed zero errors and zero warnings. This is a point-in-time check.
+
+## Permissions and synthetic evidence
+
+| Role | Verified state |
+| --- | --- |
+| routineos_owner | Owns the application tables, NOLOGIN. Keep out of application settings. |
+| routineos_deploy | Limit one. Independent login tested. Unscoped DDL denied. DDL with explicit owner role rolled back. Login disabled and password removed after testing. Provision a fresh short-lived password for a future approved migration. |
+| routineos_runtime | LOGIN, limit four. No ownership, role elevation, public schema creation, private schema usage or RLS bypass. Credentials encrypted locally. |
+| anon, authenticated, service_role | Zero effective application table or column grants. All 72 direct read probes denied. |
+
+The hosted SQL suite exercised signup context, CRUD, duplicate rejection, import metadata, foreign-owner reads and writes, cascade behavior and DDL denial. The manual `tests/hosted-isolation.mjs` export takes the runtime password and CA file path in memory from a trusted runner. It pins the direct staging hostname, uses strict Prisma TLS and rolls back the whole synthetic transaction. All 24 Prisma models returned rows under their owner and none under a different identity. A separate owner-level query confirmed no remaining application rows. Never allow a client to choose its own database context.
+
+## Recovery evidence and remaining gates
+
+The Free dashboard excludes managed backups. An encrypted Windows CurrentUser DPAPI fixture captured the hosted column metadata and three uncommitted synthetic rows from User, DailyRoutine and HistoryImport. The hosted transaction rolled back. The reviewed schema was rebuilt on disposable loopback PostgreSQL, the fixture decrypted, all 209 column descriptors compared, all three rows matched exactly and RLS isolation passed. This is a scoped fixture recovery test. It depends on the Windows user profile and the reviewed baseline.
+
+Before storing durable data, arrange a portable encrypted export with a separate recovery key and verify a full restore using compatible pg_dump and pg_restore clients. These utilities were unavailable here. No full hosted backup, provider restore or PITR was tested.
+
+Prior local evidence included 145 application checks, 85 Python tests, lint, TypeScript, build and integration suites. This follow-up tested the hosted database and Prisma models. It did not repeat the full application suite or run the 25 modules end to end against hosted services. Pooler limits, service-to-service TLS and deployed application flows still need staging verification. Require separate deployment authorization.
+
+---
+
+## Archived preparation notes from before hosted access
 
 ## Local verification
 
@@ -35,4 +70,4 @@ The owner revokes default access before table creation. No changes to platform r
 - Next.js and the private worker share a separate `ROUTINEOS_COMPUTE_TOKEN`. Use hosted mode with a matching HTTPS `ROUTINEOS_COMPUTE_URL` and exact approved `ROUTINEOS_COMPUTE_HOST`. Keep database and JWT credentials out of the worker. Local staging signing and worker values were generated independently and encrypted with Windows CurrentUser DPAPI outside the checkout. Provider settings and live TLS remain unverified.
 - Before adding durable records, arrange a restricted encrypted export. Use a compatible pg_dump over verified TLS with an authorized read identity that can see all intended rows. Limit scope to public and routineos_private, exclude credentials, stream directly to a verified encryption recipient and check both process results. Keep encrypted backups and the separately managed recovery key outside Git. Verify checksum, decrypt into an isolated empty test database with the required roles, restore with exit-on-error and compare row counts, foreign keys, grants, RLS and synthetic logins. Test rollback there first. Preserve the original database on failure. No hosted backup, restore or PITR was tested. See [Supabase backup guidance](https://supabase.com/docs/guides/platform/backups).
 
-Next checkpoint is hosted preflight and controlled staging installation. Keep the draft PR open, preserve the release tag, and defer application deployment.
+Hosted preflight and installation subsequently passed. Keep the draft PR open, preserve the release tag, and defer application deployment.
