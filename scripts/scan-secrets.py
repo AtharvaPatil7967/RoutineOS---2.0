@@ -11,7 +11,7 @@ rules = [
     rb"eyJ[\w-]{20,}\.[\w-]{15,}\.[\w-]{15,}",
     rb"(?i)\b(?:JWT_SECRET|ROUTINEOS_COMPUTE_TOKEN|OPENAI_API_KEY|GEMINI_API_KEY|SUPABASE_SERVICE_ROLE_KEY|password)\b[\"']?[ \t]*[:=][ \t]*[\"']?[a-zA-Z0-9_+/=-]{20,}(?:[\"'\s,;]|$)",
 ]
-blocked = {".db", ".xlsx", ".xls", ".xlsm", ".pem", ".key", ".pfx", ".dump", ".backup", ".zip", ".sqlite", ".csv"}
+blocked = {".db", ".xlsx", ".xls", ".xlsm", ".pem", ".key", ".pfx", ".dump", ".backup", ".zip", ".sqlite", ".csv", ".aes", ".dpapi"}
 entries = subprocess.check_output(["git", "ls-files", "-s", "-z"]).split(b"\0")
 files = {}
 for entry in filter(None, entries):

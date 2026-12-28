@@ -95,8 +95,8 @@ export class LocalPostgres extends EmbeddedPostgres {
       try {
         await run(
           pg_ctl,
-          ["-D", databaseDir, "-m", "fast", "-w", "-t", "8", "stop"],
-          { windowsHide: true, timeout: 10000 },
+          ["-D", databaseDir, "-m", "fast", "-w", "-t", "30", "stop"],
+          { windowsHide: true, timeout: 35000 },
         );
       } catch (error) {
         await stopChild(child, { tree: true });

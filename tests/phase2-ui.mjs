@@ -171,7 +171,10 @@ export async function verifyMigration({ browser, base }) {
     await page.getByLabel("Email address").fill("absent@example.invalid");
     await page.getByLabel("Password", { exact: true }).fill("fixture-password");
     await button("Sign In").click();
-    await page.getByRole("alert").waitFor();
+    await page
+      .getByRole("alert")
+      .filter({ hasText: "Invalid email or password." })
+      .waitFor();
     await visit("/register");
     await button("Create account").click();
     assert.equal(

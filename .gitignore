@@ -67,6 +67,8 @@ next-env.d.ts
 !intelligence-service/tests/synthetic.csv
 *.tsv
 *.dump
+*.dump.aes*
+*.dpapi
 *.zip
 *.sqlite*
 *.key
