@@ -841,6 +841,10 @@ try {
   if (!chrome) throw Error("Set CHROME_PATH to run browser checks.");
   console.log("Testing browser workflows");
   browser = await chromium.launch({ executablePath: chrome, headless: true });
+  if (process.env.ROUTINEOS_PERF_CHECK === "1") {
+    const { verifyDashboard } = await import("./dashboard-performance.mjs");
+    await verifyDashboard({browser,base,cookie,other,call,client});
+  }
   if(process.env.ROUTINEOS_INTEGRATIONS==="1")await (await import("./history-ui.mjs")).verifyHistory({call,browser,base,cookie,other})
   if (compute) {
     await verifyReadiness({

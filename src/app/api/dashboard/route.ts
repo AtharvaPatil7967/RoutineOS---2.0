@@ -2,8 +2,8 @@ import { readWeights } from "@/lib/scoring";
 import { dateKey, shift, study, round, goalProjection } from "@/lib/behavior";
 import { parseLocalDate } from "@/lib/dateUtils";
 import { NextResponse } from "next/server";
-import prisma from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { withActiveAccount } from "@/lib/db";
+import { dashboardHabits } from "@/lib/habitView";
 import { calculateStreaks } from "@/lib/streaks";
 import { calculateDailyScore, DEFAULT_TARGETS } from "@/lib/scoring";
 import { getLocalDateString } from "@/lib/dateUtils";
@@ -11,10 +11,6 @@ import { getActualStudyHours } from "@/lib/durationUtils";
 
 export async function GET(req: Request) {
   try {
-    const user = await getCurrentUser();
-    if (!user)
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
     const requested = dateKey.safeParse(
       new URL(req.url).searchParams.get("today"),
     );
@@ -33,70 +29,94 @@ export async function GET(req: Request) {
     const weekStartStr = getLocalDateString(monday);
     const weekEndStr = getLocalDateString(sunday);
 
-    // Fetch in parallel
-    const [
+    const data = await withActiveAccount(async (prisma, userId) => {
+      const [
+        settings,
+        allRoutines,
+        todayRoutine,
+        todayPlan,
+        goals,
+        recentRoutines,
+        habits,
+      ] = await Promise.all([
+        prisma.userSettings.findUnique({
+          where: { userId },
+          select: { scoringWeights: true },
+        }),
+        prisma.dailyRoutine.findMany({
+          where: { userId },
+          select: {
+            date: true,
+            studyHours: true,
+            studyMinutes: true,
+            runDistanceKm: true,
+            workoutDurationMinutes: true,
+            hobbyCompleted: true,
+            status: true,
+            dailyScore: true,
+            totalSleepHours: true,
+          },
+          orderBy: { date: "desc" },
+        }),
+        prisma.dailyRoutine.findUnique({
+          where: { userId_date: { userId, date: todayStr } },
+        }),
+        prisma.dailyPlan.findUnique({
+          where: { userId_date: { userId, date: todayStr } },
+        }),
+        prisma.goal.findMany({
+          where: { userId },
+        }),
+        prisma.dailyRoutine.findMany({
+          where: { userId },
+          orderBy: { date: "desc" },
+          take: 5,
+        }),
+        prisma.habit.findMany({
+          where: { userId },
+          select: {
+            id: true,
+            paused: true,
+            weekdays: true,
+            startDate: true,
+            name: true,
+            checks: {
+              where: { date: { gte: shift(todayStr, -6), lte: todayStr } },
+            },
+          },
+          orderBy: { name: "asc" },
+        }),
+      ]);
+
+      return {
+        settings,
+        allRoutines,
+        todayRoutine,
+        todayPlan,
+        goals,
+        recentRoutines,
+        habits,
+      };
+    });
+    if (!data)
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const {
+      settings,
       allRoutines,
       todayRoutine,
       todayPlan,
-      weekRoutines,
       goals,
       recentRoutines,
       habits,
-    ] = await Promise.all([
-      prisma.dailyRoutine.findMany({
-        where: { userId: user.id },
-        select: {
-          date: true,
-          studyHours: true,
-          studyMinutes: true,
-          runDistanceKm: true,
-          workoutDurationMinutes: true,
-          hobbyCompleted: true,
-          status: true,
-          totalSleepHours: true,
-        },
-        orderBy: { date: "desc" },
-      }),
-      prisma.dailyRoutine.findUnique({
-        where: { userId_date: { userId: user.id, date: todayStr } },
-      }),
-      prisma.dailyPlan.findUnique({
-        where: { userId_date: { userId: user.id, date: todayStr } },
-      }),
-      prisma.dailyRoutine.findMany({
-        where: {
-          userId: user.id,
-          date: { gte: weekStartStr, lte: weekEndStr },
-        },
-      }),
-      prisma.goal.findMany({
-        where: { userId: user.id },
-      }),
-      prisma.dailyRoutine.findMany({
-        where: { userId: user.id },
-        orderBy: { date: "desc" },
-        take: 5,
-      }),
-      prisma.habit.findMany({
-        where: {
-          userId: user.id,
-          paused: false,
-          startDate: { lte: todayStr },
-          weekdays: { has: dayOfWeek },
-        },
-        select: {
-          name: true,
-          checks: { where: { date: todayStr }, select: { state: true } },
-        },
-        orderBy: { name: "asc" },
-      }),
-    ]);
-
+    } = data;
+    const weekRoutines = allRoutines.filter(
+      (r) => r.date >= weekStartStr && r.date <= weekEndStr,
+    );
     // Streaks
     const streaks = calculateStreaks(allRoutines, todayStr);
 
     // Today's Score & Plan vs Actual
-    const weights = readWeights(user.settings?.scoringWeights);
+    const weights = readWeights(settings?.scoringWeights);
     const todayScore = todayRoutine
       ? calculateDailyScore(todayRoutine, weights, DEFAULT_TARGETS)
       : null;
@@ -219,12 +239,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({
       todayDate: todayStr,
-      todayHabits: {
-        scheduled: habits.length,
-        done: habits.filter((habit) => habit.checks[0]?.state === "done")
-          .length,
-        next: habits.find((habit) => !habit.checks.length)?.name ?? null,
-      },
+      ...dashboardHabits(habits, todayStr, dayOfWeek),
       todayRoutine,
       todayPlan,
       todayScore,

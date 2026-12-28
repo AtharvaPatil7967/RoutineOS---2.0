@@ -1,10 +1,7 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef, memo } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ForecastLink } from "@/components/ui/Forecast";
-import {LifeSummary} from "@/components/life/Common";
-import {LearningSummary} from "@/components/ui/LearningSummary";
-import { MemorySummary } from "@/components/ui/Memory";
 import { Orbit, HabitMap, LabSummary } from "@/components/ui/Aurora";
 import Link from "next/link";
 import {
@@ -44,7 +41,45 @@ import { Button } from "@/components/ui/Controls";
 import { completedBlocks, moveDay } from "@/lib/dayView";
 import type { DailyPlan } from "@prisma/client";
 import { readBlocks } from "@/lib/planBlocks";
-import RoutineModal from "@/components/modals/RoutineModal";
+const RoutineModal = dynamic(() => import("@/components/modals/RoutineModal"));
+const ForecastLink = dynamic(() =>
+  import("@/components/ui/Forecast").then((m) => m.ForecastLink),
+);
+const LifeSummary = dynamic(() =>
+  import("@/components/life/Common").then((m) => m.LifeSummary),
+);
+const LearningSummary = dynamic(() =>
+  import("@/components/ui/LearningSummary").then((m) => m.LearningSummary),
+);
+const MemorySummary = dynamic(() =>
+  import("@/components/ui/Memory").then((m) => m.MemorySummary),
+);
+
+const SecondaryPanels = memo(function SecondaryPanels() {
+  const anchor = useRef<HTMLDivElement>(null);
+  const [visible, show] = useState(false);
+  useEffect(() => {
+    if (!anchor.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) show(true);
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(anchor.current);
+    return () => observer.disconnect();
+  }, []);
+  return visible ? (
+    <>
+      <LabSummary />
+      <MemorySummary />
+      <LearningSummary />
+      <LifeSummary />
+    </>
+  ) : (
+    <div ref={anchor} className="skeleton" aria-hidden="true" />
+  );
+});
 function Schedule({
   today,
   plan,
@@ -56,7 +91,9 @@ function Schedule({
   const date = moveDay(today, offset);
   const [plans, setPlans] = useState<DailyPlan[] | null>(null);
   const [error, failed] = useState(false);
+  const [requested, requestPlans] = useState(false);
   useEffect(() => {
+    if (!requested) return;
     const abort = new AbortController();
     fetch(
       "/api/plans?startDate=" +
@@ -74,7 +111,7 @@ function Schedule({
         if (!abort.signal.aborted) failed(true);
       });
     return () => abort.abort();
-  }, [today]);
+  }, [today, requested]);
   const selected =
     offset === 0 ? plan : plans?.find((item) => item.date === date);
   const blocks = readBlocks(selected?.customFields);
@@ -107,7 +144,10 @@ function Schedule({
                   day: "numeric",
                 })
               }
-              onClick={() => pick(i)}
+              onClick={() => {
+                if (i > 0) requestPlans(true);
+                pick(i);
+              }}
             >
               {formatDisplayDate(d, { weekday: "short" })}
               <b>{d.slice(-2)}</b>
@@ -158,7 +198,11 @@ function Schedule({
           </>
         )}
       </div>
-      <details>
+      <details
+        onToggle={(e) => {
+          if (e.currentTarget.open) requestPlans(true);
+        }}
+      >
         <summary>Next seven days</summary>
         <Link
           href={"/planner?date=" + moveDay(today, 1)}
@@ -270,14 +314,22 @@ export default function Dashboard() {
     [data, setData] = useState<DashboardData | null>(null),
     [error, setError] = useState(""),
     [edit, setEdit] = useState(false);
+  const pending = useRef<AbortController | null>(null);
   const refresh = useCallback(async () => {
+    pending.current?.abort();
+    const controller = new AbortController();
+    pending.current = controller;
     try {
-      const r = await fetch("/api/dashboard?today=" + getLocalDateString());
+      const r = await fetch("/api/dashboard?today=" + getLocalDateString(), {
+        signal: controller.signal,
+      });
       if (!r.ok) throw Error();
-      setData(await r.json());
+      const payload = await r.json();
+      if (controller.signal.aborted) return;
+      setData(payload);
       setError("");
     } catch {
-      setError("Your overview could not load.");
+      if (!controller.signal.aborted) setError("Your overview could not load.");
     }
   }, []);
   useEffect(() => {
@@ -286,6 +338,7 @@ export default function Dashboard() {
     window.addEventListener("plan_updated", refresh);
     return () => {
       clearTimeout(initial);
+      pending.current?.abort();
       window.removeEventListener("routine_updated", refresh);
       window.removeEventListener("plan_updated", refresh);
     };
@@ -303,6 +356,7 @@ export default function Dashboard() {
     return (
       <Workspace>
         <Feedback kind="loading">Loading your day…</Feedback>
+        <div className="skeleton" aria-hidden="true" />
       </Workspace>
     );
   const r = data.todayRoutine,
@@ -355,7 +409,7 @@ export default function Dashboard() {
         <Panel className="au-copilot">
           <Image
             unoptimized
-            loading="eager"
+            decoding="async"
             src="/aurora/copilot.webp"
             alt=""
             width={168}
@@ -397,7 +451,7 @@ export default function Dashboard() {
       </div>
       <div className="au-pair">
         <Schedule today={data.todayDate} plan={p} />
-        <HabitMap today={data.todayDate} />
+        <HabitMap today={data.todayDate} rows={data.habitWeek} />
       </div>
       <Panel>
         <SectionHeader title="Today’s activities">
@@ -574,10 +628,7 @@ export default function Dashboard() {
           )}
         </Panel>
       </SplitPanel>
-      <LabSummary />
-      <MemorySummary />
-      <LearningSummary/>
-      <LifeSummary/>
+      <SecondaryPanels />
       {edit && (
         <RoutineModal
           isOpen

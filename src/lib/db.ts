@@ -21,7 +21,8 @@ const database =
     log: [],
   });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = database;
+// Reuse the connection pool across warm requests. Only transactions hold scope.
+globalForPrisma.prisma = database;
 
 const scoped = process.env.ROUTINEOS_SCOPED_DB === "1";
 
@@ -30,6 +31,26 @@ async function accountId() {
   const owner = token && verifyToken(token)?.userId;
   if (!owner) throw Error("Authentication required");
   return owner;
+}
+
+// Batch related operations under one verified owner. The transaction client
+// must never escape the callback or be shared with another request.
+export async function withActiveAccount<T>(
+  run: (tx: Prisma.TransactionClient, id: string) => Promise<T>,
+): Promise<T | null> {
+  const token = (await cookies()).get(TOKEN_COOKIE)?.value;
+  const id = token && verifyToken(token)?.userId;
+  if (!id) return null;
+  return database.$transaction(async (tx) => {
+    if (scoped)
+      await tx.$queryRaw`SELECT set_config('routineos.owner_id', ${id}, true)`;
+    const account = await tx.user.findUnique({
+      where: { id },
+      select: { email: true },
+    });
+    if (!account || account.email === "demo@tracker.local") return null;
+    return run(tx, id);
+  });
 }
 
 // Only login and registration may set this narrowly scoped lookup context.

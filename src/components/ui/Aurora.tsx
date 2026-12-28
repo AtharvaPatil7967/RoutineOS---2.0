@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, useEffect, type ReactNode } from "react";
 import { ArrowUpRight, ListChecks } from "lucide-react";
-import type { Habit, HabitCheck } from "@prisma/client";
+import type { DashboardData } from "@/lib/contracts";
 import { moveDay } from "@/lib/dayView";
 import { formatDisplayDate } from "@/lib/dateUtils";
-import { Panel, SectionHeader, Feedback } from "./Workspace";
+import { Panel, SectionHeader } from "./Workspace";
 
 export function Orbit({
   value,
@@ -56,27 +56,8 @@ export function Orbit({
   );
 }
 
-export function HabitMap({ today }: { today: string }) {
-  const [rows, setRows] = useState<(Habit & { checks: HabitCheck[] })[] | null>(
-    null,
-  );
-  const [error, fail] = useState(false);
+export function HabitMap({ today, rows }: { today: string; rows:DashboardData["habitWeek"] }) {
   const dates = Array.from({ length: 7 }, (_, i) => moveDay(today, i - 6));
-  useEffect(() => {
-    const abort = new AbortController();
-    fetch("/api/habits?start=" + moveDay(today, -6) + "&end=" + today, {
-      signal: abort.signal,
-    })
-      .then(async (r) => {
-        if (!r.ok) throw Error();
-        const items = await r.json();
-        if (!abort.signal.aborted) setRows(items);
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) fail(true);
-      });
-    return () => abort.abort();
-  }, [today]);
   return (
     <Panel className="au-habits">
       <SectionHeader title="Habit check-ins" icon={ListChecks}>
@@ -84,11 +65,7 @@ export function HabitMap({ today }: { today: string }) {
           All habits <ArrowUpRight size={15} />
         </Link>
       </SectionHeader>
-      {error ? (
-        <Feedback kind="error">Habits unavailable.</Feedback>
-      ) : !rows ? (
-        <Feedback kind="loading">Loading habits…</Feedback>
-      ) : rows.length ? (
+      {rows.length ? (
         <>
           <table>
             <caption>Last seven days</caption>
@@ -105,7 +82,7 @@ export function HabitMap({ today }: { today: string }) {
               </tr>
             </thead>
             <tbody>
-              {rows.slice(0, 5).map((row) => (
+              {rows.map((row) => (
                 <tr key={row.id}>
                   <th scope="row">
                     {row.name}
@@ -120,6 +97,7 @@ export function HabitMap({ today }: { today: string }) {
                     return (
                       <td key={date}>
                         <Link
+                          prefetch={false}
                           href={"/habits?date=" + date}
                           title={label}
                           aria-label={label}

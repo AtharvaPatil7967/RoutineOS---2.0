@@ -26,7 +26,8 @@ import {
   type Palette,
 } from "@/components/ui/Palette";
 import Brand from "@/components/Brand";
-import RoutineModal from "@/components/modals/RoutineModal";
+import dynamic from "next/dynamic";
+const RoutineModal = dynamic(() => import("@/components/modals/RoutineModal"));
 import Reminders from "@/components/Reminders";
 import { Drawer, Dropdown } from "@/components/ui/Controls";
 import {
@@ -208,12 +209,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!user || isPublic) return;
     const controller = new AbortController();
-    fetch("/api/settings", { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw Error();
-        const saved = (await response.json()).settings?.theme;
-        return saved === "light" || saved === "system" ? saved : "dark";
-      })
+    const themeRequest = user.theme !== undefined
+      ? Promise.resolve(user.theme)
+      : fetch("/api/settings", { signal: controller.signal }).then(async response=>{
+          if (!response.ok) throw Error();
+          return (await response.json()).settings?.theme as string;
+        });
+    themeRequest.then(saved=>saved==="light" || saved==="system" ? saved : "dark" as const)
       .then((value) => {
         if (controller.signal.aborted) return;
         applyTheme(value);
