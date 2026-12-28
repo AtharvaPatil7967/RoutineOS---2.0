@@ -17,6 +17,11 @@ export async function verifyHostedIsolation(runtime, caPath) {
     connect_timeout: "12",
   }).toString();
   const prisma = new PrismaClient({ datasourceUrl: url.href, log: [] });
+  return verifyScopedModels(prisma);
+}
+
+// Supply a fresh restricted client after verifying the staging target.
+export async function verifyScopedModels(prisma) {
   const abort = new Error("rollback");
   let phase = "connection";
   try {

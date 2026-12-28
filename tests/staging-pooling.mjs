@@ -27,6 +27,11 @@ export async function checkPool(runtime, caPath, mode) {
     ...(transaction ? { pgbouncer: "true" } : {}),
   }).toString();
   const p = new PrismaClient({ datasourceUrl: url.href, log: [] });
+  return verifyPoolContext(p, mode);
+}
+
+export async function verifyPoolContext(p, mode) {
+  const transaction = mode === "transaction";
   try {
     const start = Date.now();
     const probe = async (tx) => {
