@@ -1,4 +1,4 @@
-# RoutineOS 3.0 · local release candidate 1
+# RoutineOS 2.0 · local release candidate 1
 
 RoutineOS connects daily logging, planning, personal experiments and learning evidence. **Local engineering accepted. Hosted release blocked by unresolved Supabase permissions.** Forecasts are statistical. The evaluation uses synthetic data. No personal effectiveness claim is implied.
 
