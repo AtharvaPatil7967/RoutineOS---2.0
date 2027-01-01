@@ -1,14 +1,31 @@
-# RoutineOS 2.0 · local release candidate 1
+# RoutineOS 2.0
 
-RoutineOS connects daily logging, planning, personal experiments and learning evidence. **Local engineering accepted. Hosted release blocked by unresolved Supabase permissions.** Forecasts are statistical. The evaluation uses synthetic data. No personal effectiveness claim is implied.
+RoutineOS is a personal workspace for planning your day, logging what you actually did, and reviewing your progress over time. It brings study sessions, habits, sleep, exercise, and goals into one place.
 
-## Architecture
+**[Open the RoutineOS staging preview](https://routineos-staging.vercel.app)** · Requires authorized Vercel access before you can reach the RoutineOS sign-in screen. The public release is pending a review of production Supabase permissions. Use sample data when trying the preview.
 
-Next.js 16.4.6 App Router, React 19, Prisma 5.22 and PostgreSQL store owner-scoped records. Next calls a token-protected loopback FastAPI worker. The browser never needs worker credentials. See [architecture](docs/routineos-3.0/FINAL_SYSTEM_ARCHITECTURE.md) and [module acceptance](docs/routineos-3.0/FINAL_MODULE_ACCEPTANCE_MATRIX.md).
+## What you can do
 
-## Installation and startup
+| Area | What it helps you do |
+| --- | --- |
+| Dashboard and Calendar | See today's plan, habits, goals, and recent activity. Open a date to review or edit its entries. |
+| Planner and Daily Log | Plan study blocks, reuse named templates, and record study, sleep, and exercise. Preview and edit a written entry before saving. |
+| Habits and Focus | Schedule recurring habits, mark them done or missed, and time study sessions with optional notes. |
+| Goals and Analytics | Set targets and compare progress in weekly or monthly reviews. Check how many observations back up a chart or comparison. |
+| Coach and review tools | Ask questions about your recorded activity. The release candidate also includes journaling, personal experiments, and hypothetical schedules in Simulation Studio. |
 
-Use a clean extracted release directory with no dotenv files or inherited provider or hosted environment variables. Tested on Windows 11 with Node 22.19.0, npm 10.9.3, Python 3.11.0 and embedded PostgreSQL 18.6. Start from the extracted root. Dependency downloads require registry access or a populated cache.
+## How to use RoutineOS
+
+1. **Open the preview and sign in.** Open the staging link above. If you reach Vercel sign-in, use an account with access to the preview. Once the RoutineOS page loads, sign in with your RoutineOS account or choose Register if registration is available. The local demo is available using the setup below.
+2. **Set a goal and make a plan.** Open **Goals** and set a target, such as a monthly study total. Go to **Planner**, select your date, add a study block, and save it. Save a schedule as a named template if you expect to reuse it.
+3. **Track your day.** In **Habits**, choose the days when a habit is due and record whether you completed it. In **Focus**, start a timer for a study block and add an optional note. At the end, review the session before adding its time to your daily study total.
+4. **Log what happened.** Open **Daily Log** and select the date. Enter your actual study, sleep, or exercise. In the study duration field, `1.30` means 1 hour and 30 minutes. If you use text entry, try “I studied for 90 minutes,” then check the date and duration in the editable preview before saving. Leave unavailable measurements blank and enter zero when you specifically recorded none. Use **Calendar** to revisit an older entry.
+5. **Review a week or month.** Open **Analytics** or the weekly or monthly review. Look at the recorded days and totals, then compare them with your goals. Use **Settings** to review privacy controls and export your records.
+6. **Ask the coach a follow-up.** Open **Assistant** and try “How much did I study last week?” followed by “What about the week before?” Review the reported date range and use source links when available. Optional language-model features depend on server configuration. Proposed edits require confirmation.
+
+## Run the local demo
+
+The Windows setup was verified with Node.js 22.19.0, npm 10.9.3, and Python 3.11.0. Start from the root of a clean checkout or extracted release archive with no hosted database or AI credentials in your environment.
 
 ```powershell
 python -m venv scratch/venv
@@ -23,24 +40,10 @@ node scripts/dev-isolated.mjs --intelligence --check
 node scripts/dev-isolated.mjs --intelligence
 ```
 
-On Linux use the venv bin/python executable and npm. Open [local login](http://127.0.0.1:3000/login) and select One-Click Demo Login. Development keys and database live under scratch/local-intelligence. Keep scratch private. The launcher generates local secrets and sets its database URLs. PORT and ROUTINEOS_COMPUTE_PORT override 3000 and 41840. Stop with Ctrl+C. The production build deliberately omits demo access.
+Open the [local sign-in page](http://127.0.0.1:3000/login) and select **One-Click Demo Login**. The launcher creates an isolated local database and generates its own credentials. Keep `scratch/local-intelligence` private. Press Ctrl+C in the terminal to stop the app. On Linux, use the virtual environment's `bin/python` and `npm` in place of `npm.cmd`. Use `PORT` and `ROUTINEOS_COMPUTE_PORT` if you need to change the default ports of 3000 and 41840.
 
-## Using the workspace
+## Technical details
 
+The app uses Next.js and React, with Prisma and PostgreSQL for private account records. Advanced analysis can run through a FastAPI worker on the local machine. See the [architecture](docs/routineos-3.0/FINAL_SYSTEM_ARCHITECTURE.md), [verification guide](docs/routineos-3.0/CI_CD_GUIDE.md), and [release report](docs/routineos-3.0/ROUTINEOS_3_0_FINAL_REPORT.md).
 
-- **Today** shows the day's score, weekly study rhythm, recent records, goals and active streaks.
-- **Daily log and Calendar** open historical entries and future plans. Study input accepts `1.30` for ninety minutes. Manual sleep durations, Leave, zero and missing activity remain distinct.
-- **Planner** previews text entries, suggests a study budget from recent observations and supports named templates. Review changes and save in the activity or plan editor.
-- **Habits and Focus** support weekly schedules, explicit missed and completed states, timed study sessions, notes, weekly totals and confirmed study merges.
-- **Analytics and Weekly review** provide period comparisons, source-date links, data coverage, paired observations and a conditional weekly projection.
-- **Digital Twin, forecasting and Simulation Studio** use recorded evidence, coverage checks and bounded hypothetical inputs. Recovery and optimization require approval.
-- **Experiments, Memory and Learning Studio** support explicit protocols, optional confirmed preferences, dependency graphs, assessment results and revision.
-- **Journal, Timeline and Replay** separate plans from recorded outcomes and preserve review evidence.
-- **Copilot** has 18 constrained local tools. The user must approve a proposed action. Optional external services require separate configuration and user permission.
-- **Settings and Privacy** controls exports, account deletion, intervention permissions, external AI blocking and optional offline drafts. Keep Settings open while offline. Calendar files require confirmation.
-
-## Verification and security
-
-Follow the [complete verification procedure](docs/routineos-3.0/CI_CD_GUIDE.md) for builds, integration flags, Chromium, Python and benchmarks. See [configuration](deploy/local.env.example), [operations](docs/routineos-3.0/OPERATIONS_RUNBOOK.md) and [security gates](docs/routineos-3.0/PRODUCTION_SECURITY_RELEASE_GATE.md). Never commit credentials, personal history, backups or browser exports. Keep the worker on loopback. No production migration or deployment is authorized by these instructions.
-
-The [release report](docs/routineos-3.0/ROUTINEOS_3_0_FINAL_REPORT.md) distinguishes local testing from unverified live providers, personal outcomes, device speech, installation, accessibility and cloud operation. Older phase reports describe their own checkpoints.
+Local acceptance used sample data. See the [production security release gate](docs/routineos-3.0/PRODUCTION_SECURITY_RELEASE_GATE.md) for hosted release requirements.
